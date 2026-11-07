@@ -15,7 +15,7 @@ The `gen` path has not been run against a server for this wiki. Installing a nod
 
 ## Synth recipes
 
-Pass parameters with `--param name=value`. A value made only of digits, dots and a minus sign becomes a number; anything else stays text.
+`python sfx.py synth list` prints this table as JSON. Pass parameters with `--param name=value`. A value made only of digits, dots and a minus sign becomes a number; anything else stays text.
 
 | Recipe | Parameters and defaults |
 |---|---|

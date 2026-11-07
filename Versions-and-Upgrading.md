@@ -1,3 +1,7 @@
+## 0.1.8, 2026-11-07
+
+Adds `synth list`. The results of `plan` and the checks are unchanged since 0.1.5; 0.1.6 and 0.1.7 added reference notes only.
+
 ## 0.1.5, 2026-11-07
 
 Since 0.1.0: `tone`, `pop`, `record-sheet`, `layer --recipe`, `add --gain` and the SEAM_SPECTRAL flag. Route defaults follow the blind listens. `finish` corrects a wrong extension. A wrong synth parameter names the parameter. `gen` survives a missed poll on a busy host. `sounds.json` stays schema 1. Full list: [CHANGELOG](https://github.com/m4bwav/sfxwright/blob/main/skills/sfxwright/CHANGELOG.md).

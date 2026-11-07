@@ -1,4 +1,4 @@
-Exact messages from `sfx.py` 0.1.5. Most are one JSON line with `"ok": false` and exit 1.
+Exact messages from `sfx.py` 0.1.8. Most are one JSON line with `"ok": false` and exit 1.
 
 ## Surprises
 

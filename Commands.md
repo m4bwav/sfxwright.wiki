@@ -33,6 +33,7 @@ $ echo $?
 | Command | Flags |
 |---|---|
 | `synth RECIPE` | `--out` (required: a `.wav` file for one take, or a folder), `--name`, `--takes` (1), `--seed` (1), `--sr` (44100), `--param name=value` (repeat) |
+| `synth list` | none; prints every recipe, its parameters and defaults, and the materials as JSON |
 | `gen PROMPT` | `--seconds` (3), `--takes` (4), `--seed` (1), `--out` (takes), `--name` (take), `--model`, `--host`, `--timeout` (900), `--workflow-out` |
 | `library FILES` | `--licence` (required), `--type {library,recording,generated,other}`, `--library`, `--title`, `--author`, `--url`, `--ai {yes,no}` |
 | `register LIST ID FILES` | none |
