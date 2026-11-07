@@ -1,0 +1,13 @@
+sfxwright wiki notes (written 2026-11-06, for sfxwright 0.1.0). Kept here because the main repo was off limits for this run.
+Run: python wiki-verify.py <repo checkout at the release> <scratch dir> > wiki-verify.out.txt; compare with wikiwright diffout, then wikiwright check, outputs, live.
+Pages naming the version: Home, Versions-and-Upgrading, _Footer.
+Facts for the maintainer, found while verifying:
+1. README says thresholds were calibrated and recorded in thresholds.md; at this commit that file has no calibration rows and says treat as uncalibrated.
+2. degrade --fault seam did not flag under check --loop on a wood hit or a wind bed.
+3. finish OUT.wav --dest web reports format ogg but writes a RIFF WAV.
+4. synth explosion --param distance=far surfaces a raw Python TypeError; routes.md does not say distance is numeric.
+5. SAME_SAMPLE and OUTLIERS are flags missing from the thresholds table.
+6. ai-docs/HANDOFF.md still says "No repo yet".
+7. Four modal takes with different seeds flag NEAR_DUPLICATES (median 0.99).
+8. thresholds.md median 0.27 for vary holds on a footstep; vary on a tonal wood hit does flag.
+Not run: gen against ComfyUI, hosted APIs, plugin install lines, non-WAV input, Linux, macOS. Tests: 23 passed.
