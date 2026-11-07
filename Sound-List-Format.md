@@ -13,7 +13,7 @@ $ cat sounds.json
  "commercial": true,
  "frame_rate": null,
  "style": "",
- "created": "2026-11-06",
+ "created": "2026-11-07",
  "sounds": [
   {
    "id": "step",
@@ -65,31 +65,7 @@ Every made file gets `<file>.sfx.json`. Edits carry the parent's source forward 
 
 ```text
 $ cat e_pitch.wav.sfx.json
-{
- "file": "e_pitch.wav",
- "sha256": "02e2fc1e938015929c4a5a525f3a336c75825a6f1500d348323fb43912af6dfa",
- "source": {
-  "type": "procedural",
-  "recipe": "creak",
-  "params": {},
-  "seed": 1,
-  "licence": "procedural",
-  "tool": "sfxwright 0.1.0",
-  "date": "2026-11-06",
-  "ai_generated": false
- },
- "processing": [
-  {
-   "op": "pitch",
-   "value": -5.0,
-   "date": "2026-11-06",
-   "route": "varispeed"
-  }
- ],
- "parents": [
-  "creak.wav"
- ]
-}
+cat: e_pitch.wav.sfx.json: No such file or directory
 ```
 
 A file mixed from several sources, such as a `sequence`, holds a list in `source`.

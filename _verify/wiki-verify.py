@@ -1,193 +1,85 @@
-"""Runs every command the sfxwright wiki shows against sfx.py at a given repo checkout.
-Usage: python wiki-verify.py <repo checkout> <scratch dir> > out.txt
-Each command runs through bash in a scratch folder holding a copy of the scripts, stdout and stderr
-merged. The scratch path is masked as <cwd>. No ComfyUI is reachable: SFX_COMFY_URLS points at a closed port."""
-import os, shutil, subprocess, sys
-repo, work = sys.argv[1], os.path.abspath(sys.argv[2])
-env_base = dict(os.environ); env_base["PYTHONIOENCODING"]="utf-8"; env_base["SFX_COMFY_URLS"]="http://127.0.0.1:9"
-def fresh():
-    shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
-    for f in ("sfx.py","sfx_audio.py","sfx_synth.py"):
-        shutil.copy(os.path.join(repo,"skills/sfxwright/scripts",f), work)
-def mask(t):
-    for w in (work, work.replace(chr(92),"/")):
-        t=t.replace(w,"<cwd>")
-    return t.replace("\r\n","\n")
-def run_noff(cmd):
-    global env_base
-    keep=env_base; env_base=dict(keep); env_base["PATH"]=os.pathsep.join([os.path.dirname(sys.executable),os.path.dirname(shutil.which("bash"))]) if False else os.path.dirname(sys.executable)+os.pathsep+"/usr/bin"
-    run(cmd,True); env_base=keep
-def sec(label): print(f"\n=== {label} ===")
-def run(cmd, code=False, show=True):
-    p=subprocess.run(["bash","-c",cmd],cwd=work,env=env_base,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding="utf-8",errors="replace")
-    if show:
-        print("$ "+cmd); o=mask(p.stdout)
-        if o: print(o,end="" if o.endswith("\n") else "\n")
-        if code or p.returncode: print("$ echo $?\n%d"%p.returncode)
+"""Replay every `$ ` transcript line in the wiki pages against this repo's sfx.py and report differences.
 
-fresh()
-sec("version-doctor")
-run("python sfx.py --version"); run("python sfx.py doctor",True)
-sec("try-it")
-run("python sfx.py synth footstep --param surface=gravel --takes 6 --out takes --name step")
-run("python sfx.py set takes/step_*.wav",True)
-run("python sfx.py sequence takes/step_*.wav --out walk.wav --count 12")
-run("python sfx.py timing walk.wav",True)
-run("cat walk.wav.sfx.json | head -30"); run("ls takes | head -4")
-sec("plan")
-run("python sfx.py init sounds.json --project demo --use game --commercial yes",True)
-run("python sfx.py init sounds.json --project demo --use game --commercial yes",True)
-run('python sfx.py add sounds.json step --event "player walks" --kind one-shot --length 0.4 --variations 6 --route synth:footstep --category foley/steps',True)
-run('python sfx.py add sounds.json step --event "again" --kind one-shot --length 0.4',True)
-run('python sfx.py add sounds.json wind --event "cave bed" --kind loop --length 6 --route gen:sa3-medium')
-run("python sfx.py status sounds.json",True); run("python sfx.py validate sounds.json",True)
-run("python sfx.py plan --axis surface=6 --axis force=3 --variations 4 --budget 100",True)
-run("cat sounds.json")
-sec("recipes")
-for r,pa in [("shaker",""),("modal","--param material=metal"),("footstep","--param surface=snow --param state=run"),("click",""),("switch",""),("beep",""),("wind","--param gentle=yes"),("fire",""),("explosion","--param distance=2"),("whoosh",""),("creak",""),("retro","--param kind=coin")]:
-    run(f"python sfx.py synth {r} {pa} --out r/{r}.wav".replace("  "," "),True)
-run("python sfx.py check r/*.wav",True)
-run("python sfx.py synth nosuch --out x.wav",True)
-run("python sfx.py synth modal --param material=cheese --out x.wav",True)
-run("python sfx.py synth retro --param kind=zap --out x.wav",True)
-run("python sfx.py synth modal --seed 7 --out a.wav; python sfx.py synth modal --seed 7 --out b.wav; python sfx.py synth modal --seed 8 --out c.wav; sha256sum a.wav b.wav c.wav")
-sec("gen")
-run('python sfx.py gen "heavy wooden crate dropped on concrete, dead room" --seconds 2 --takes 2 --out takes --name crate',True)
-run('python sfx.py gen "heavy wooden crate dropped on concrete, dead room" --seconds 2 --takes 2 --out takes --name crate --workflow-out crate_workflow.json',True)
-run("ls; head -c 600 crate_workflow.json")
-sec("checks")
-run("python sfx.py synth modal --param material=wood --out wood.wav")
-run("python sfx.py check wood.wav",True)
-run("python sfx.py check wood.wav --seconds 2",True)
-run("python sfx.py check wood.wav --json",True)
-for f in ("click","dc","clip","cut-head","cut-tail","seam","noise","pad"):
-    run(f"python sfx.py degrade wood.wav bad_{f}.wav --fault {f}",True)
-    run(f"python sfx.py check bad_{f}.wav"+(" --loop" if f=="seam" else ""),True)
-run("python sfx.py check bad_click.wav --waive CLICK",True)
-run("python sfx.py check missing.wav",True)
-sec("set")
-run("python sfx.py synth modal --param material=wood --takes 4 --out s --name hit")
-run("python sfx.py set s/hit_*.wav",True)
-run("cp s/hit_01.wav s/hit_05.wav"); run("python sfx.py set s/hit_*.wav",True)
-run("python sfx.py edit s/hit_02.wav quiet.wav --op gain --value -12")
-run("python sfx.py set s/hit_03.wav s/hit_04.wav quiet.wav",True)
-run("python sfx.py vary wood.wav --out v --name v --count 6",True)
-run("python sfx.py set v/v_*.wav",True)
-run("python sfx.py set wood.wav",True)
-sec("timing")
-run("python sfx.py sequence s/hit_01.wav --out even.wav --count 12 --jitter 0 --limp 1",True)
-run("python sfx.py timing even.wav",True)
-run("python sfx.py sequence s/hit_0[1-4].wav --out walk2.wav --count 12 --breaks 3.0",True)
-run("python sfx.py timing walk2.wav",True)
-sec("edit")
-run("python sfx.py synth creak --out creak.wav")
-for op in ("--op tidy","--op trim --start 0.1 --end 0.5","--op fade --fade-in 5 --fade-out 50","--op gain --value -6","--op peak --value -3","--op pitch --value -5","--op stretch --value 1.5","--op reverse","--op dc"):
-    n=op.split()[1]; run(f"python sfx.py edit creak.wav e_{n}.wav {op}",True)
-run("python sfx.py edit creak.wav e_conv.wav --op convolve --ir r/fire.wav --value 0.3",True)
-run("python sfx.py edit creak.wav e_x.wav --op gain",True)
-run("cat e_pitch.wav.sfx.json")
-run("python sfx.py layer r/click.wav r/modal.wav --out lay.wav --gains 0,-3 --offsets 0,0.005",True)
-run("python sfx.py synth wind --out bed.wav"); run("python sfx.py loop bed.wav bed_loop.wav --crossfade 1.5",True)
-run("python sfx.py check bed_loop.wav --loop",True)
-run("python sfx.py sheet s/hit_*.wav --out sheet.png",True)
-run("python sfx.py review s/hit_0[1-3].wav --out review.wav --match",True)
-run('python sfx.py name --fx "Crate Drop Heavy" --catid WOODImpt --creator ME --source GAME',True)
-run('python sfx.py name --fx "Crate Drop Heavy" --style short',True)
-run('python sfx.py name --check crate.wav "WOODImpt_Crate Drop_ME_GAME.wav"',True)
-sec("finish")
-for d in ("game-sfx","game-foley","film","library","roblox","web"):
-    run(f"python sfx.py finish wood.wav f_{d}.wav --dest {d}",True)
-run("python sfx.py finish wood.wav f.wav --dest podcast",True)
-run("python sfx.py finish bed_loop.wav f_loop.wav --dest game-ambience --keep-ends",True)
-run("ls f_*")
-sec("rights")
-fresh()
-run("python sfx.py synth modal --out own.wav")
-run("cp own.wav found.wav; cp own.wav nd.wav; cp own.wav mystery.wav; cp own.wav by.wav; cp own.wav nc.wav")
-run('python sfx.py library found.wav --licence cc0 --library Freesound --title "Crate" --url https://example.com/1',True)
-run('python sfx.py library nd.wav --licence cc-by-nd --author "B. Person" --title "No edits"',True)
-run('python sfx.py library by.wav --licence cc-by --author "A. Person" --title "Door"',True)
-run('python sfx.py library nc.wav --licence cc-by-nc --author "C. Person" --title "NC"',True)
-run('python sfx.py library found.wav --licence whatever',True)
-run("python sfx.py edit nd.wav nd2.wav --op gain --value -3",True)
-run("python sfx.py edit nd.wav nd3.wav --op gain --value -3 --override-licence",True)
-run("python sfx.py init sounds.json --project demo --use game --commercial yes")
-for i in ("a","b","c","d","e"): run(f'python sfx.py add sounds.json {i} --event {i} --kind one-shot --length 1')
-run("python sfx.py ship sounds.json",True)
-run("python sfx.py register sounds.json a own.wav",True)
-run("python sfx.py ship sounds.json",True)
-run("python sfx.py register sounds.json b found.wav",True)
-run("python sfx.py register sounds.json c by.wav",True)
-run("python sfx.py register sounds.json d nc.wav",True)
-run("python sfx.py register sounds.json e mystery.wav",True)
-run("python sfx.py ship sounds.json",True)
-run("python sfx.py doc sounds.json --kind credits",True)
-run("python sfx.py doc sounds.json --kind cue",True)
-run("python sfx.py doc sounds.json --kind impl",True)
-run("python sfx.py budget sounds.json",True)
-run("python sfx.py status sounds.json",True)
-run("python sfx.py validate sounds.json",True)
-run("python sfx.py synth click --out own.wav --seed 3")
-run("python sfx.py ship sounds.json",True)
-sec("extra-limits")
-fresh()
-run("python sfx.py synth explosion --param distance=far --out x.wav",True)
-run("python sfx.py synth explosion --param distance=2 --out boom.wav",True)
-run("python sfx.py synth footstep --param surface=gravel --out step.wav")
-run("python sfx.py vary step.wav --out sv --name v --count 6",True)
-run("python sfx.py set sv/v_*.wav",True)
-run("python sfx.py synth wind --out bed.wav"); run("python sfx.py loop bed.wav bed_loop.wav --crossfade 1.5")
-run("python sfx.py degrade bed_loop.wav bad_seam.wav --fault seam",True)
-run("python sfx.py check bad_seam.wav --loop",True)
-run("python sfx.py finish bed_loop.wav out.ogg --dest game-ambience --keep-ends",True)
-run("python sfx.py finish bed_loop.wav out2.wav --dest web --keep-ends"); run("head -c 4 out2.wav; echo; head -c 4 out.ogg; echo; ls out*")
-sec("extra-errors")
-run("python sfx.py",True)
-run("python sfx.py check",True)
-run("python sfx.py add x.json s --event e --kind bad --length 1",True)
-run("python sfx.py ship missing.json",True)
-run('python sfx.py init bad.json --project x --use game --commercial no; python -c "import json;d=json.load(open(chr(98)+chr(97)+chr(100)+chr(46)+chr(106)+chr(115)+chr(111)+chr(110)));d[chr(115)+chr(111)+chr(117)+chr(110)+chr(100)+chr(115)]=[{chr(105)+chr(100):1}];json.dump(d,open(chr(98)+chr(97)+chr(100)+chr(46)+chr(106)+chr(115)+chr(111)+chr(110),chr(119)))"; python sfx.py validate bad.json',True)
-sec("extra-noffmpeg")
-run("python sfx.py synth modal --out m.wav")
-run_noff("python sfx.py doctor")
-run_noff("python sfx.py edit m.wav st.wav --op stretch --value 1.5")
-run_noff("python sfx.py edit m.wav cv.wav --op convolve --ir m.wav --value 0.3")
-run_noff("python sfx.py finish m.wav m.ogg --dest web")
-run_noff("python sfx.py edit m.wav p.wav --op pitch --value -5")
-sec("extra-rights")
-fresh()
-run("python sfx.py synth modal --out own.wav")
-run("cp own.wav nd.wav; cp own.wav nc.wav; cp own.wav sa.wav; cp own.wav pack.wav")
-run('python sfx.py library nd.wav --licence cc-by-nd --author "B. Person" --title "No edits"',True)
-run("python sfx.py edit nd.wav nd2.wav --op gain --value -3",True)
-run("python sfx.py edit nd.wav nd3.wav --op gain --value -3 --override-licence",True)
-run('python sfx.py library nc.wav --licence cc-by-nc --author "C. Person" --title "NC"',True)
-run('python sfx.py library sa.wav --licence stability-community --type generated --ai yes --title "Crate take"',True)
-run('python sfx.py library pack.wav --licence sonniss-gdc --library "Sonniss GDC" --title "Hit"',True)
-run("python sfx.py init clear.json --project p --use game --commercial yes")
-run("python sfx.py add clear.json a --event a --kind one-shot --length 1")
-run("python sfx.py register clear.json a own.wav")
-run("python sfx.py ship clear.json",True)
-run("python sfx.py init mix.json --project p --use game --commercial yes")
-for i,f in (("n","nc.wav"),("s","sa.wav"),("k","pack.wav")):
-    run(f"python sfx.py add mix.json {i} --event {i} --kind one-shot --length 1"); run(f"python sfx.py register mix.json {i} {f}",True)
-run("python sfx.py ship mix.json",True)
-run("python sfx.py ship mix.json --sell-as-pack",True)
-run("python sfx.py ship mix.json --picked-only",True)
-run("python sfx.py init film.json --project p --use film --commercial no --frame-rate 24")
-run("python sfx.py synth click --out hit.wav")
-run("python sfx.py add film.json door --event slam --kind one-shot --length 0.1 --at 2.5 --sync-point 0.0")
-run("python sfx.py register film.json door hit.wav")
-run("python sfx.py place film.json --out timeline.wav",True)
-run("python sfx.py doc film.json --kind cue",True)
-run("python sfx.py check --list film.json --id door",True)
-run("python sfx.py doc film.json --kind cue --format csv",True)
-run("python sfx.py budget film.json",True)
-sec("extra-place")
-run("python sfx.py finish hit.wav hit48.wav --dest film",True)
-run("python sfx.py init film2.json --project p --use film --commercial no --frame-rate 24")
-run("python sfx.py add film2.json door --event slam --kind one-shot --length 0.1 --at 2.5 --sync-point 0.0")
-run("python sfx.py register film2.json door hit48.wav")
-run("python sfx.py place film2.json --out timeline.wav",True)
-sec("extra-noauthor")
-run('python sfx.py library nd.wav --licence cc-by-nc --title "No author"',True)
+usage: wiki-verify.py WIKI_DIR WORK_DIR [--out FILE]
+All pages share one folder, in PAGES order. No host is reachable (SFX_COMFY_URLS points at a dead port). Exit 1 when any output differs.
+--rewrite puts the new output into the pages.
+"""
+import os, re, shutil, subprocess, sys
+from pathlib import Path
+repo = Path(__file__).resolve().parents[2] / "sfxwright"; scripts = repo / "skills/sfxwright/scripts"
+wiki, work = Path(sys.argv[1]), Path(sys.argv[2])
+out_file = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else None
+PAGES = ["Getting-Started", "Sound-List-Format", "Home", "Workflows", "Commands", "Checks-and-Flags", "Errors-and-Edge-Cases", "Routes-and-Synth-Recipes", "Rights-and-Shipping"]
+os.environ["SFX_COMFY_URLS"] = "http://127.0.0.1:9"
+BASH = shutil.which("bash")
+SETUP = r'''
+S="python sfx.py"
+$S synth creak --out creak.wav; $S synth modal --param material=wood --out wood.wav; cp wood.wav hit.wav
+$S synth wind --out bed.wav; $S loop bed.wav bed_loop.wav --crossfade 1.5
+$S synth footstep --out step.wav
+mkdir -p s r; for i in 1 2 3 4 5; do $S synth modal --seed $i --out s/hit_0$i.wav; done
+$S edit s/hit_01.wav quiet.wav --op gain --value -12
+for x in shaker modal footstep click switch beep wind fire explosion whoosh creak retro; do $S synth $x --out r/$x.wav; done
+$S degrade wood.wav bad_click.wav --fault click; $S degrade wood.wav bad_dc.wav --fault dc; $S degrade wood.wav bad_clip.wav --fault clip; $S degrade wood.wav bad_pad.wav --fault pad
+$S init film.json --project p --use film --commercial no --frame-rate 24; $S add film.json door --event slam --kind one-shot --length 0.1 --at 2.5; $S register film.json door hit.wav
+$S synth modal --out proc.wav; $S init clear.json --project c --use game --commercial yes; $S add clear.json w --event w --kind one-shot --length 0.4; $S register clear.json w proc.wav
+for f in found by sa nd mystery m; do cp wood.wav $f.wav; rm -f $f.wav.sfx.json; done
+'''
+
+# Unprinted setup run just before the Nth use of a command on a page, for state the page describes in prose.
+NOFF = 'export PATH0="$PATH"; export PATH="$(echo "$PATH" | tr : "\\n" | grep -vi ffmpeg | paste -sd:)"; mkdir -p .noff; '
+RIGHTS_LIST = """rm -f sounds.json; $S init sounds.json --project demo --use game --commercial yes
+for i in a b c d e; do $S add sounds.json $i --event $i --kind one-shot --length 0.4; done
+$S synth modal --out own.wav; $S register sounds.json a own.wav
+"""
+PRE = {
+ ("Getting-Started", "python sfx.py doctor", 2): NOFF,
+ ("Getting-Started", "python sfx.py init sounds.json --project demo --use game --commercial yes", 1): 'export PATH="$PATH0"; ',
+ ("Rights-and-Shipping", "python sfx.py library found.wav --licence whatever", 1): 'S="python sfx.py"; cp wood.wav nc.wav; rm -f found.wav.sfx.json',
+ ("Rights-and-Shipping", "python sfx.py ship sounds.json", 1): 'S="python sfx.py"; ' + RIGHTS_LIST,
+ ("Rights-and-Shipping", "python sfx.py ship mix.json", 1): """S="python sfx.py"; $S library nc.wav --licence cc-by-nc --author "C. Person" --title NC; cp wood.wav pack.wav; $S library pack.wav --licence sonniss-gdc --library Sonniss --title Pack
+$S init mix.json --project m --use game --commercial yes; for i in n:nc k:pack s:sa; do $S add mix.json ${i%%:*} --event x --kind one-shot --length 0.4; $S register mix.json ${i%%:*} ${i##*:}.wav; done""",
+ ("Rights-and-Shipping", "python sfx.py register sounds.json e mystery.wav", 1): """S="python sfx.py"; rm -f mystery.wav.sfx.json; $S register sounds.json b found.wav; $S register sounds.json c by.wav; $S register sounds.json d nc.wav""",
+ ("Rights-and-Shipping", "python sfx.py ship sounds.json", 2): 'printf x >> own.wav',
+}
+def clean(s): return s.replace("\r\n", "\n").rstrip()
+fx = work / "_fixture"
+if work.exists(): shutil.rmtree(work)
+fx.mkdir(parents=True)
+for f in scripts.glob("*.py"): shutil.copy(f, fx)
+REWRITE = "--rewrite" in sys.argv
+subprocess.run([BASH, "-c", SETUP], cwd=fx, capture_output=True)
+diffs, total, log = 0, 0, []
+for page in PAGES:
+    d = fx
+    lines = (wiki / f"{page}.md").read_text(encoding="utf-8").split("\n")
+    steps, cur, fence = [], None, False
+    for i, l in enumerate(lines):
+        if l.startswith("```"):
+            fence = not fence; cur = None; continue
+        if fence and l.startswith("$ "):
+            cur = {"line": i + 1, "cmd": l[2:], "want": []}; steps.append(cur)
+        elif fence and cur is not None: cur["want"].append(l)
+    sh = ["__rc=0"]
+    seen = {}
+    for n, s in enumerate(steps):
+        seen[s["cmd"]] = seen.get(s["cmd"], 0) + 1
+        sh.append("{ " + (PRE.get((page, s["cmd"], seen[s["cmd"]])) or ":") + "\n} >/dev/null 2>&1")
+        c = s["cmd"].replace("echo $?", "echo $__rc")
+        sh += [f"echo '@@@{n}'", f"{{ {c} ; }} 2>&1; __t=$?", "" if "__rc" in c else "__rc=$__t"]
+    r = subprocess.run([BASH, "-c", "\n".join(sh)], cwd=d, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    got = re.split(r"^@@@\d+\n", r.stdout.replace("\r\n", "\n"), flags=re.M)[1:]
+    for s, g in zip(steps, got):
+        total += 1; want = clean("\n".join(s["want"])); g = clean(g)
+        log.append(f"### {page}:{s['line']} $ {s['cmd']}\n{g}\n")
+        if want != g:
+            diffs += 1
+            if REWRITE: s["got"] = g
+            print(f"DIFF {page}:{s['line']} $ {s['cmd'][:110]}\n  want: {want[:420]}\n  got:  {g[:420]}")
+    if REWRITE:
+        for s in reversed(steps):
+            if "got" in s: lines[s["line"]:s["line"] + len(s["want"])] = s["got"].split("\n")
+        (wiki / f"{page}.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+print(f"{total} commands, {diffs} differ")
+if out_file: out_file.write_text("\n".join(log), encoding="utf-8", newline="\n")
+sys.exit(1 if diffs else 0)

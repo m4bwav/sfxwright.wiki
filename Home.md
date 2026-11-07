@@ -18,7 +18,7 @@ Six footsteps, a set check, a walk and a timing check, with no model and no down
 $ python sfx.py synth footstep --param surface=gravel --takes 6 --out takes --name step
 {"ok": true, "files": ["takes\\step_01.wav", "takes\\step_02.wav", "takes\\step_03.wav", "takes\\step_04.wav", "takes\\step_05.wav", "takes\\step_06.wav"]}
 $ python sfx.py set takes/step_*.wav
-{"ok": true, "files": 6, "flags": [], "near_duplicates": [], "outliers": [], "peak_spread_db": 0.0, "rms_spread_db": 1.78, "corr_max": 0.226, "corr_median": 0.166, "attack_dist_median": 0.26, "note": "heuristic; a blind listen decides whether a set machine-guns"}
+{"ok": true, "files": 6, "flags": [], "near_duplicates": [], "outliers": [], "peak_spread_db": 0.0, "rms_spread_db": 1.78, "corr_max": 0.316, "corr_median": 0.163, "attack_dist_median": 0.26, "note": "heuristic; a blind listen decides whether a set machine-guns"}
 $ echo $?
 0
 $ python sfx.py sequence takes/step_*.wav --out walk.wav --count 12

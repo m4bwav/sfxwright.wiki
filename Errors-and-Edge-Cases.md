@@ -1,30 +1,27 @@
-Exact messages from `sfx.py` 0.1.0. Most are one JSON line with `"ok": false` and exit 1.
+Exact messages from `sfx.py` 0.1.5. Most are one JSON line with `"ok": false` and exit 1.
 
 ## Surprises
 
-### `finish` follows the file name, not the format it reports
+### `finish` corrects a wrong extension
 
-A `.wav` output name with an OGG destination writes a real WAV while the JSON says `"format": "ogg"`. Name the output `.ogg`, as the destination expects:
+A `.wav` output name with an OGG destination writes `.ogg`. Read `out` in the answer, not the name you passed:
 
 ```text
 $ python sfx.py finish bed_loop.wav out2.wav --dest web --keep-ends
-{"ok": true, "out": "out2.wav", "dest": "web", "peak_ceiling_db": -3.0, "sr": 44100, "format": "ogg", "note": "a file-level peak reference, not a delivery spec; balance the whole project by ear"}
-$ head -c 4 out2.wav; echo; head -c 4 out.ogg; echo; ls out*
-RIFF
+{"ok": true, "out": "out2.ogg", "dest": "web", "peak_ceiling_db": -3.0, "sr": 44100, "format": "ogg", "note": "a file-level peak reference, not a delivery spec; balance the whole project by ear"}
+$ head -c 4 out2.ogg; echo; ls out2*
 OggS
-out.ogg
-out.ogg.sfx.json
-out2.wav
-out2.wav.sfx.json
+out2.ogg
+out2.ogg.sfx.json
 ```
 
-### A wrong parameter type shows a Python message
+### A wrong parameter type names the parameter
 
-`explosion`'s `distance` is a number. A word gets through to the recipe:
+`explosion`'s `distance` is a number. A word fails with the parameter's name:
 
 ```text
 $ python sfx.py synth explosion --param distance=far --out x.wav
-{"ok": false, "error": "explosion: unsupported operand type(s) for -: 'int' and 'str'"}
+{"ok": false, "error": "explosion: a --param has the wrong name or type, given ['distance']; see references/routes.md"}
 $ echo $?
 1
 $ python sfx.py synth explosion --param distance=2 --out boom.wav
@@ -41,7 +38,7 @@ See [Commands](Commands#exit-codes). A script that gates on the exit code passes
 
 ```text
 $ python sfx.py edit creak.wav e_x.wav --op gain
-{"ok": true, "out": "e_x.wav", "route": "gain", "flags": ["CUT_HEAD"]}
+{"ok": true, "out": "e_x.wav", "route": "gain", "flags": []}
 $ echo $?
 0
 ```
@@ -57,7 +54,7 @@ Argparse errors go to exit 2 with usage:
 ```text
 $ python sfx.py
 usage: sfx.py [-h] [--version]
-              {doctor,init,add,validate,status,plan,synth,gen,library,register,check,set,timing,degrade,edit,layer,vary,sequence,loop,place,finish,name,sheet,review,doc,ship,budget} ...
+              {doctor,init,add,validate,status,plan,synth,gen,library,register,check,tone,pop,set,timing,degrade,edit,layer,vary,sequence,loop,record-sheet,place,finish,name,sheet,review,doc,ship,budget} ...
 sfx.py: error: the following arguments are required: cmd
 $ echo $?
 2

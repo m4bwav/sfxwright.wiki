@@ -15,6 +15,7 @@ Numbers catch faults. A person's ear decides. A flag means listen, it is not a v
 | NO_HEADROOM | peak | above -0.1 dB |
 | LENGTH | sound length against `--seconds` | off by 25% or 0.05 s |
 | SEAM | end-to-start jump, with `--loop` | above 5 |
+| SEAM_SPECTRAL | spectrum change across the loop point, against the file's 99th percentile change | above 1.0 |
 | NEAR_DUPLICATES | best-lag correlation in a set | above 0.98 |
 | OUTLIERS | a file unlike the rest of a set, for example by level | |
 | LEVEL_SPREAD | RMS range in a set | above 3 dB |
@@ -27,19 +28,19 @@ Procedural sounds flag too. One take of each of the twelve recipes:
 
 ```text
 $ python sfx.py check r/*.wav
-beep.wav  0.120s sound 0.122s peak -3.1 rms -6.3 attack 12ms tail 0.11s floor -240 click 0.0  CUT_TAIL
-click.wav  0.062s sound 0.056s peak -3.1 rms -18.6 attack 0ms tail 0.06s floor -240 click 0.0  CUT_HEAD
-creak.wav  1.200s sound 1.201s peak -3.1 rms -17.7 attack 331ms tail 0.07s floor -240 click 0.0  CUT_HEAD
-explosion.wav  2.928s sound 2.784s peak -3.1 rms -18.4 attack 263ms tail 2.49s floor -60 click 3.1  CUT_HEAD
-fire.wav  6.000s sound 5.998s peak -3.1 rms -15.3 attack 4ms tail 3.06s floor -18 click 4.0  ok
-footstep.wav  0.240s sound 0.239s peak -3.1 rms -20.0 attack 118ms tail 0.11s floor -240 click 0.0  ok
-modal.wav  0.769s sound 0.605s peak -3.1 rms -25.8 attack 0ms tail 0.65s floor -62 click 0.0  ok
+beep.wav  0.120s sound 0.122s peak -3.1 rms -6.3 attack 6ms tail 0.11s floor -240 click 3.0  ok
+click.wav  0.062s sound 0.056s peak -3.1 rms -18.6 attack 0ms tail 0.06s floor -240 click 0.0  ok
+creak.wav  1.200s sound 1.201s peak -3.1 rms -17.7 attack 331ms tail 0.07s floor -240 click 13.6  ok
+explosion.wav  2.907s sound 2.746s peak -3.1 rms -20.4 attack 2ms tail 2.78s floor -63 click 3.4  CUT_HEAD
+fire.wav  6.000s sound 6.000s peak -3.1 rms -15.3 attack 18ms tail 0.82s floor -20 click 89.6  CLICK
+footstep.wav  0.415s sound 0.315s peak -3.1 rms -18.7 attack 50ms tail 0.25s floor -62 click 5.5  ok
+modal.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.04s floor -53 click 0.0  NOISE_FLOOR
 retro.wav  0.281s sound 0.277s peak -3.1 rms -9.4 attack 0ms tail 0.19s floor -24 click 0.0  CUT_HEAD
-shaker.wav  0.332s sound 0.293s peak -3.1 rms -26.4 attack 40ms tail 0.25s floor -64 click 0.0  ok
-switch.wav  0.070s sound 0.062s peak -3.1 rms -18.4 attack 4ms tail 0.06s floor -240 click 0.0  ok
-whoosh.wav  0.795s sound 0.764s peak -3.1 rms -16.2 attack 279ms tail 0.38s floor -26 click 0.0  ok
-wind.wav  8.000s sound 7.994s peak -3.1 rms -16.5 attack 2804ms tail 5.02s floor -20 click 0.0  ok
-5 of 12 flagged; a flag means listen, not reject
+shaker.wav  0.332s sound 0.291s peak -3.1 rms -26.4 attack 28ms tail 0.25s floor -62 click 6.0  ok
+switch.wav  0.070s sound 0.062s peak -3.1 rms -18.4 attack 4ms tail 0.06s floor -240 click 5.7  ok
+whoosh.wav  0.795s sound 0.764s peak -3.1 rms -16.2 attack 301ms tail 0.37s floor -30 click 3.0  ok
+wind.wav  8.000s sound 7.992s peak -3.1 rms -16.6 attack 2083ms tail 5.70s floor -20 click 3.6  ok
+4 of 12 flagged; a flag means listen, not reject
 $ echo $?
 0
 ```
@@ -48,7 +49,7 @@ A click with `CUT_HEAD` is a hard start, which a click is meant to have. Waive w
 
 ```text
 $ python sfx.py check bad_click.wav --waive CLICK
-bad_click.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.16s floor -53 click 1203.7  NOISE_FLOOR
+bad_click.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.04s floor -53 click 357.1  NOISE_FLOOR
 1 of 1 flagged; a flag means listen, not reject
 $ echo $?
 0
@@ -65,7 +66,7 @@ wood.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.04s floor -5
 $ echo $?
 0
 $ python sfx.py check bad_click.wav
-bad_click.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.16s floor -53 click 1203.7  CLICK,NOISE_FLOOR
+bad_click.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.04s floor -53 click 357.1  CLICK,NOISE_FLOOR
 1 of 1 flagged; a flag means listen, not reject
 $ echo $?
 0
@@ -75,7 +76,7 @@ bad_dc.wav  0.400s sound 0.401s peak -3.0 rms -26.1 attack 0ms tail 0.03s floor 
 $ echo $?
 0
 $ python sfx.py check bad_clip.wav
-bad_clip.wav  0.400s sound 0.399s peak -3.2 rms -19.9 attack 0ms tail 0.04s floor -41 click 0.0  CLIP,DC,CUT_HEAD,NOISE_FLOOR
+bad_clip.wav  0.400s sound 0.399s peak -3.2 rms -19.9 attack 0ms tail 0.04s floor -41 click 0.0  CLIP,DC,NOISE_FLOOR
 1 of 1 flagged; a flag means listen, not reject
 $ echo $?
 0
@@ -88,7 +89,7 @@ $ echo $?
 
 ### A planted seam that passed
 
-The seam fault did not flag in either case tried, on that hit or on a wind bed:
+The seam fault raised neither SEAM nor SEAM_SPECTRAL on a wind bed. It flagged only DC, a side effect of the planted fault:
 
 ```text
 $ python sfx.py degrade bed_loop.wav bad_seam.wav --fault seam
@@ -96,13 +97,13 @@ $ python sfx.py degrade bed_loop.wav bad_seam.wav --fault seam
 $ echo $?
 0
 $ python sfx.py check bad_seam.wav --loop
-bad_seam.wav  6.490s sound 6.491s peak -3.1 rms -16.3 attack 6236ms tail 0.25s floor -16 click 0.0 seam 0.1  ok
-0 of 1 flagged; a flag means listen, not reject
+bad_seam.wav  6.500s sound 6.501s peak -1.4 rms -12.7 attack 4238ms tail 2.26s floor -12 click 2.8 seam 1.7  DC
+1 of 1 flagged; a flag means listen, not reject
 $ echo $?
 0
 ```
 
-So listen to every loop around its join, whatever `check --loop` says. These runs used musicwright's seam score; the script's own version was not exercised.
+So listen to every loop around its join, whatever `check --loop` says. This run used musicwright's seam score when it was installed; the script's own version was not exercised. SEAM_SPECTRAL was calibrated on a different fault, a second half low-passed at 800 Hz: 21 of 29 caught, 0 of 29 clean loops flagged.
 
 ## What `set` misses
 
@@ -125,7 +126,7 @@ It can also err the other way. Four `modal` takes with different seeds flag as n
 
 ```text
 $ python sfx.py set s/hit_*.wav
-{"ok": true, "files": 5, "flags": ["NEAR_DUPLICATES"], "near_duplicates": [["hit_01.wav", "hit_02.wav"], ["hit_01.wav", "hit_03.wav"], ["hit_01.wav", "hit_04.wav"], ["hit_01.wav", "hit_05.wav"], ["hit_02.wav", "hit_03.wav"], ["hit_02.wav", "hit_04.wav"], ["hit_02.wav", "hit_05.wav"], ["hit_03.wav", "hit_04.wav"], ["hit_03.wav", "hit_05.wav"], ["hit_04.wav", "hit_05.wav"]], "outliers": [], "peak_spread_db": 0.0, "rms_spread_db": 0.49, "corr_max": 1.0, "corr_median": 0.992, "attack_dist_median": 0.59, "note": "heuristic; a blind listen decides whether a set machine-guns"}
+{"ok": true, "files": 5, "flags": ["NEAR_DUPLICATES"], "near_duplicates": [["hit_01.wav", "hit_02.wav"], ["hit_01.wav", "hit_03.wav"], ["hit_01.wav", "hit_04.wav"], ["hit_01.wav", "hit_05.wav"], ["hit_02.wav", "hit_03.wav"], ["hit_02.wav", "hit_04.wav"], ["hit_02.wav", "hit_05.wav"], ["hit_03.wav", "hit_04.wav"], ["hit_03.wav", "hit_05.wav"], ["hit_04.wav", "hit_05.wav"]], "outliers": [], "peak_spread_db": 0.0, "rms_spread_db": 0.49, "corr_max": 0.996, "corr_median": 0.992, "attack_dist_median": 0.53, "note": "heuristic; a blind listen decides whether a set machine-guns"}
 $ echo $?
 0
 ```
@@ -136,7 +137,7 @@ A level outlier:
 
 ```text
 $ python sfx.py set s/hit_03.wav s/hit_04.wav quiet.wav
-{"ok": true, "files": 3, "flags": ["NEAR_DUPLICATES", "OUTLIERS", "LEVEL_SPREAD"], "near_duplicates": [["hit_03.wav", "hit_04.wav"], ["hit_03.wav", "quiet.wav"], ["hit_04.wav", "quiet.wav"]], "outliers": [{"file": "quiet.wav", "by": "level"}], "peak_spread_db": 12.0, "rms_spread_db": 12.49, "corr_max": 0.991, "corr_median": 0.989, "attack_dist_median": 1.39, "note": "heuristic; a blind listen decides whether a set machine-guns"}
+{"ok": true, "files": 3, "flags": ["NEAR_DUPLICATES", "OUTLIERS", "LEVEL_SPREAD"], "near_duplicates": [["hit_03.wav", "hit_04.wav"], ["hit_03.wav", "quiet.wav"], ["hit_04.wav", "quiet.wav"]], "outliers": [{"file": "quiet.wav", "by": "level"}], "peak_spread_db": 12.0, "rms_spread_db": 12.18, "corr_max": 0.995, "corr_median": 0.992, "attack_dist_median": 1.54, "note": "heuristic; a blind listen decides whether a set machine-guns"}
 $ echo $?
 0
 ```

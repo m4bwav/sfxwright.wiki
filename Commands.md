@@ -1,4 +1,4 @@
-`sfx.py` has 27 commands. Most print one JSON object. `check`, `status` and `doc` print text unless asked otherwise.
+`sfx.py` has 30 commands. Most print one JSON object. `check`, `status` and `doc` print text unless asked otherwise.
 
 ## Exit codes
 
@@ -15,7 +15,7 @@ All output in the transcripts merges stdout and stderr.
 | Command | Flags |
 |---|---|
 | `init LIST` | `--project`, `--use {game,film,video,app,library,other}`, `--commercial {yes,no}` (all required), `--frame-rate`, `--style`, `--force` |
-| `add LIST ID` | `--event`, `--kind {one-shot,loop,ambience,sequence,stinger,ui}`, `--length` (all required), `--variations` (1), `--route` (undecided), `--format` (wav), `--category`, `--brief`, `--layers`, `--loudness`, `--sync-point`, `--at`, `--trigger`, `--priority`, `--max-instances`, `--spatial {2D,3D}`, `--sync-class {tight,loose,bed}`, `--role {hard,background,foley,design,ui}` |
+| `add LIST ID` | `--event`, `--kind {one-shot,loop,ambience,sequence,stinger,ui}`, `--length` (all required), `--variations` (1), `--route` (undecided), `--format` (wav), `--category`, `--brief`, `--layers`, `--loudness`, `--sync-point`, `--at`, `--trigger`, `--priority`, `--max-instances`, `--spatial {2D,3D}`, `--gain` (dB applied by `place`), `--sync-class {tight,loose,bed}`, `--role {hard,background,foley,design,ui}` |
 | `validate LIST`, `status LIST` | none |
 | `plan` | `--axis name=count` (repeat), `--variations` (3), `--budget` |
 
@@ -37,7 +37,7 @@ $ echo $?
 | `library FILES` | `--licence` (required), `--type {library,recording,generated,other}`, `--library`, `--title`, `--author`, `--url`, `--ai {yes,no}` |
 | `register LIST ID FILES` | none |
 
-`gen` with no server fails with exit 1 and, given `--workflow-out`, writes the workflow. A run against a real server is not shown here: no ComfyUI was reachable for these transcripts.
+`gen` with no server fails with exit 1 and, given `--workflow-out`, writes the workflow. A run against a real server is not shown here: these transcripts point `SFX_COMFY_URLS` at a dead port.
 
 ```text
 $ python sfx.py gen "heavy wooden crate dropped on concrete, dead room" --seconds 2 --takes 2 --out takes --name crate --workflow-out crate_workflow.json
@@ -66,11 +66,27 @@ Every edit writes a new file and a new sidecar, and takes `--override-licence`.
 | Command | Flags |
 |---|---|
 | `edit IN OUT` | `--op {tidy,trim,fade,gain,peak,pitch,stretch,reverse,convolve,dc}` (required), `--value`, `--start`, `--end`, `--fade-in` (2 ms), `--fade-out` (20 ms), `--ir` |
-| `layer FILES` | `--out` (required), `--gains`, `--offsets`, `--align {peak,start}` |
+| `layer FILES` | `--out` (required), `--gains`, `--offsets`, `--align {peak,start}`, `--recipe {bigger,pitch,offset}` |
 | `vary FILES` | `--out` (required), `--name` (var), `--count` (6), `--pitch` (1), `--gain` (1.5), `--seed` |
 | `sequence FILES` | `--out` (required), `--count` (8), `--gap` (0.55), `--jitter` (0.08), `--limp` (1.03), `--gain` (2), `--breaks`, `--seed` |
 | `loop IN OUT` | `--crossfade` (1) |
 | `place LIST` | `--out`, `--sr` (48000) |
+| `tone IN` | `--out`, `--seconds`, `--min-seconds`, `--override-licence` |
+| `pop IN` | `--out`, `--fps`, `--level`, `--verify`, `--tolerance` |
+| `record-sheet LIST` | `--out`, `--all` |
+
+`tone` finds a quiet stretch of a recording and can write a fill from it. `pop` adds or measures a 2 pop for sync. `record-sheet` writes a recording plan for sounds someone will record. `layer --recipe` stacks one file at several speeds or start points:
+
+```text
+$ python sfx.py tone bed.wav --out fill.wav --seconds 10
+{"ok": true, "start_s": 4.9, "seconds": 3.1, "rms_db": -19.1, "flags": ["TONE_SHORT"], "bands_low_mid_high_db": [-43.9, -27.5, -33.4], "out": "fill.wav", "fill_seconds": 10.0}
+$ python sfx.py layer hit.wav --out bigger.wav --recipe bigger --gains 0,-3,-6
+{"ok": true, "out": "bigger.wav", "layer_peaks_db": {"hit.wav #0": -3.1, "hit.wav #1": -3.1, "hit.wav #2": -3.1}, "flags": ["END_SILENCE"]}
+$ python sfx.py record-sheet film.json --all
+{"ok": true, "sounds": 1, "sheet": "# Recording sheet: p\n\nBefore the first take: stop the fridge, heating and fans, with your keys in the fridge so you restart it. Stand where the sound will be and listen. Clap, record and play back. Wear quiet clothes.\n\n48 kHz 24-bit; 96 kHz if it will be pitched far down. Watch peaks and leave at least 6 dB. Do not cut rumble now. Say the slate before each take. Vary each take: soft, hard, short, long. Record 30 s of the room with nobody moving.\n\n| Slate | Event | Layers | Length | Takes | Surface, material, distance | Done |\n|---|---|---|---|---|---|---|\n| door | slam | whole | 0.1 s | 3 |  |  |\n"}
+```
+
+The recipes are one engineer's ear each. In one blind listen of five sounds, `bigger` and generated parts each won once, the same as chance. Layering is an option, not a proven upgrade.
 
 What each `edit` prints, on one synth creak:
 
@@ -84,11 +100,11 @@ $ python sfx.py edit creak.wav e_trim.wav --op trim --start 0.1 --end 0.5
 $ echo $?
 0
 $ python sfx.py edit creak.wav e_pitch.wav --op pitch --value -5
-{"ok": true, "out": "e_pitch.wav", "route": "varispeed", "flags": ["CUT_HEAD"]}
+{"ok": true, "out": "e_pitch.wav", "route": "varispeed", "flags": []}
 $ echo $?
 0
 $ python sfx.py edit creak.wav e_stretch.wav --op stretch --value 1.5
-{"ok": true, "out": "e_stretch.wav", "route": "stretch", "warning": "stretch on an impact smears the attack; prefer pitch (varispeed)", "flags": ["CUT_HEAD", "CUT_TAIL"]}
+{"ok": true, "out": "e_stretch.wav", "route": "stretch", "warning": "stretch on an impact smears the attack; prefer pitch (varispeed)", "flags": ["CUT_TAIL"]}
 $ echo $?
 0
 ```

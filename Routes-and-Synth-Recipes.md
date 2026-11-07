@@ -1,4 +1,4 @@
-**No route has been ranked by ear, and nobody has listened to these routes yet.** The route table in the repository is grade D: reading and inference. The recipes are simple models that have not won anything in a listening test. Compare a recipe with a generator by ear before calling it good enough.
+**One listener has compared routes, blind, on 12 sounds.** Stable Audio 3 Medium won 10, procedural recipes won laser and fire, and Small SFX won none. That is one person's ear, not a general ranking.
 
 ## Where a sound can come from
 

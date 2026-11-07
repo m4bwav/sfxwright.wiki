@@ -10,7 +10,7 @@ python scripts/budget.py
 python scripts/calibrate.py <folder of audio>
 ```
 
-On the day this wiki was written, the suite ran 23 tests, all passing, and the budget was green.
+At 0.1.5 the suite ran 37 tests, all passing, and the budget was green.
 
 CI (`.github/workflows/tests.yml`) runs the tests on Ubuntu, macOS and Windows on Python 3.9 and 3.14, without Ubuntu on 3.9, and fails on a red size budget.
 
