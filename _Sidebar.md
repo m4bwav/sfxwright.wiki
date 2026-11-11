@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Getting started](Getting-Started)
 - [FAQ](FAQ)
+- [Works with](Works-With)
 
 **Using it**
 

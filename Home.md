@@ -42,6 +42,7 @@ Every transcript in this wiki is real output from `sfx.py` 0.1.0, run on Windows
 - [Workflows](Workflows): a variation set, a loop, a film cue, a shipping pass.
 - [Errors and edge cases](Errors-and-Edge-Cases): exact messages and surprises.
 - [FAQ](FAQ): short answers.
+- [Works with](Works-With): the plugins it pairs with and why.
 - [Versions and upgrading](Versions-and-Upgrading): what has been released.
 - [Development](Development): tests, size budget, the release rule.
 
