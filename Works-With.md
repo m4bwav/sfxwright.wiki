@@ -14,6 +14,10 @@ sfxwright owns sound effects and foley: hits, ambiences, loops, footsteps, varia
 - cinewright's shot list turns into a sound list (`sfx plan`), and cinewright reads `sounds.json` back at the edit.
 - **Example:** cinewright plans a 12-shot scene. sfxwright turns that into a list (door, two footstep runs, a room bed) and makes the takes. You pick them on an askwright page, and cinewright lays them under the cut with each file's licence still attached.
 
+## game-juice
+
+[game-juice](https://github.com/m4bwav/game-juice) finds the moments in a game that need feedback and wires it in behind toggles. When both are installed, juice-apply hands sfxwright the hit, pickup and UI events that need a sound or a variation set, then reads `sounds.json`: takes with `picked: true` become the clips, and `randomize` gives the pitch and volume ranges for its named constants. A pickup with no sound becomes six coin variations played with a random pick. Use both when a game is quiet in the places where it should answer the player.
+
 ## askwright
 
 Checks catch clipping, clicks, DC offset and bad seams. They can't tell you whether a creak suits the door on screen. When askwright is installed, candidates go on a blind, level-matched page (`sfx review --match`), with the picture shown for film. Without it you get a labelled list of files.
