@@ -81,7 +81,7 @@ $ echo $?
 
 ```text
 $ python sfx.py synth nosuch --out x.wav
-{"ok": false, "error": "unknown recipe nosuch; have beep, click, creak, explosion, fire, footstep, modal, retro, shaker, switch, whoosh, wind"}
+{"ok": false, "error": "unknown recipe nosuch; have beep, bubbles, click, creak, cricket, explosion, fire, footstep, ir, modal, motor, pluck, rain, retro, shaker, switch, whoosh, wind"}
 $ echo $?
 1
 $ python sfx.py synth modal --param material=cheese --out x.wav

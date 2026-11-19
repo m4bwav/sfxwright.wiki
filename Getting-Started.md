@@ -32,9 +32,9 @@ CI runs the tests on Ubuntu, macOS and Windows, on Python 3.9 and 3.14 (Ubuntu o
 
 ```text
 $ python sfx.py --version
-0.1.8
+0.1.28
 $ python sfx.py doctor
-{"ok": true, "version": "0.1.8", "python": "3.14.6", "ffmpeg": true, "musicwright_mw": true, "comfyui": [], "routes": ["synth (procedural, always)", "gen --workflow-out (hand over a workflow; no reachable audio model)"], "elevenlabs_key": false, "note": "paid APIs and installs need the user's yes"}
+{"ok": true, "version": "0.1.28", "python": "3.14.6", "ffmpeg": true, "musicwright_mw": true, "comfyui": [], "routes": ["synth (procedural, always)", "gen --workflow-out (hand over a workflow; no reachable audio model)"], "elevenlabs_key": false, "note": "paid APIs and installs need the user's yes"}
 $ echo $?
 0
 ```
@@ -43,7 +43,7 @@ With ffmpeg off the PATH, the same command reports it, and only the steps that n
 
 ```text
 $ python sfx.py doctor
-{"ok": true, "version": "0.1.8", "python": "3.14.6", "ffmpeg": false, "musicwright_mw": true, "comfyui": [], "routes": ["synth (procedural, always)", "gen --workflow-out (hand over a workflow; no reachable audio model)"], "elevenlabs_key": false, "note": "paid APIs and installs need the user's yes"}
+{"ok": true, "version": "0.1.28", "python": "3.14.6", "ffmpeg": false, "musicwright_mw": true, "comfyui": [], "routes": ["synth (procedural, always)", "gen --workflow-out (hand over a workflow; no reachable audio model)"], "elevenlabs_key": false, "note": "paid APIs and installs need the user's yes"}
 $ echo $?
 0
 $ python sfx.py edit m.wav st.wav --op stretch --value 1.5

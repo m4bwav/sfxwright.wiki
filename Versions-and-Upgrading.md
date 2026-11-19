@@ -1,3 +1,7 @@
+## 0.1.9 to 0.1.28, 2026-11-07 to 2026-11-18
+
+New commands and options: `synth ir` and `edit --op compress` (0.1.28), `synth pluck` and `whoosh --param passby` (0.1.26), `sequence --walkers` (0.1.25), `check --mono` with MONO_LOSS and STEREO_3D, and the ONSETS_COINCIDE warning from `layer` (0.1.24), `modal` `strike` and `velocity` (0.1.23), and the `bubbles`, `rain`, `motor` and `cricket` recipes (0.1.12). Every new option defaults to the old behaviour. The other releases added reference notes only. `sounds.json` stays schema 1.
+
 ## 0.1.8, 2026-11-07
 
 Adds `synth list`. The results of `plan` and the checks are unchanged since 0.1.5; 0.1.6 and 0.1.7 added reference notes only.

@@ -20,7 +20,7 @@ The `gen` path has not been run against a server for this wiki. Installing a nod
 | Recipe | Parameters and defaults |
 |---|---|
 | `shaker` | `seconds` 0.6, `beans` 64, `res` 3200, `pole` 0.96, `shakes` 1, `sound_decay` 0.95, `system_decay` 0.999 |
-| `modal` | `material` wood (glass, metal, plastic, stone, wood), `hardness` 0.6, `size` 1, `seconds` |
+| `modal` | `material` wood (glass, metal, plastic, stone, wood), `hardness` 0.6, `size` 1, `seconds`, `strike` (0-1, where it is hit; 0.1.23), `velocity` (0-1, harder is brighter; 0.1.23) |
 | `footstep` | `surface` gravel (also wood, stone, metal, grass, snow), `weight` 0.6, `state` walk (also run, sneak) |
 | `click` | `hz` 5000, `q` 12, `decay_ms` 20 |
 | `switch` | `kind` plastic |
@@ -28,9 +28,15 @@ The `gen` path has not been run against a server for this wiki. Installing a nod
 | `wind` | `seconds` 8, `strength` 0.5, `gentle` |
 | `fire` | `seconds` 6, `crackle` 9 |
 | `explosion` | `seconds` 3.5, `distance` 0 (a number) |
-| `whoosh` | `seconds` 0.8, `lo` 300, `hi` 4200, `q` 1.2 |
+| `whoosh` | `seconds` 0.8, `lo` 300, `hi` 4200, `q` 1.2, `passby` 0 (0.05-0.5 bends it like a passing source; 0.1.26) |
 | `creak` | `seconds` 1.2, `hz` 420 |
 | `retro` | `kind` coin (coin, laser, jump, hit, explode, powerup, blip) |
+| `bubbles` | `seconds` 3, `size` 0.5, `jitter` 0.4, `rate` 12, `keep` 0.7 (0.1.12) |
+| `rain` | `seconds` 6, `rate` 900, `surface` hard (hard, water, mixed), `bed` 0.15 (0.1.12) |
+| `motor` | `seconds` 2.5, `rpm` 6000, `poles` 4, `spinup` 0.3, `spindown` 0.6, `brush` 0.05 (above 0.08 trips CLICK on purpose; 0.1.12) |
+| `cricket` | `seconds` 4, `carrier` 4500, `pulses` 7, `period` 0.7, `pulse_rate` 58 (0.1.12) |
+| `pluck` | `hz` 220, `t60` 0.8 (Karplus-Strong; 0.1.26) |
+| `ir` | `seconds` 1.2, `decay` 2.2, `bright` 9000, `dark` 600 (a reverb impulse for `edit --op convolve --ir`; 0.1.28) |
 
 ## The same seed gives the same file
 

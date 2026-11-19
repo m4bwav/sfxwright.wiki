@@ -1,1 +1,1 @@
-This wiki describes sfxwright 0.1.8 and was last updated on 2026-11-07. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/sfxwright/issues). No package registry applies: get it from [GitHub](https://github.com/m4bwav/sfxwright).
+This wiki describes sfxwright 0.1.28 and was last updated on 2026-11-18. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/sfxwright/issues). No package registry applies: get it from [GitHub](https://github.com/m4bwav/sfxwright).

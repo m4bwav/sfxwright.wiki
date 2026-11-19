@@ -6,7 +6,7 @@ All pages share one folder, in PAGES order. No host is reachable (SFX_COMFY_URLS
 """
 import os, re, shutil, subprocess, sys
 from pathlib import Path
-repo = Path(__file__).resolve().parents[2] / "sfxwright"; scripts = repo / "skills/sfxwright/scripts"
+repo = Path(os.environ.get("SFX_REPO") or Path(__file__).resolve().parents[2] / "sfxwright"); scripts = repo / "skills/sfxwright/scripts"
 wiki, work = Path(sys.argv[1]), Path(sys.argv[2])
 out_file = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else None
 PAGES = ["Getting-Started", "Sound-List-Format", "Home", "Workflows", "Commands", "Checks-and-Flags", "Errors-and-Edge-Cases", "Routes-and-Synth-Recipes", "Rights-and-Shipping"]

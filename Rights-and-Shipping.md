@@ -111,7 +111,7 @@ $ echo $?
 $ python sfx.py doc sounds.json --kind credits
 # Sound credits and licences: demo
 
-Generated from the sound list on 2026-11-07.
+Generated from the sound list on 2026-11-18.
 
 ## Attribution owed
 
