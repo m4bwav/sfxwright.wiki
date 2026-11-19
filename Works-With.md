@@ -1,5 +1,3 @@
-# Works with
-
 sfxwright owns sound effects and foley: hits, ambiences, loops, footsteps, variation sets. Neighbouring plugins own the rest of the soundtrack. None of them imports another. They pass files (`sounds.json`, `voices.json`, a cue list, an askwright page), so every pairing is optional and either side still works alone.
 
 ## musicwright
