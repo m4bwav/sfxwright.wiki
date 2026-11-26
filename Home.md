@@ -1,6 +1,6 @@
 sfxwright is a skill for AI coding agents, plus a standard-library Python script (`sfx.py`), for planning, making, editing, checking and documenting sound effects. It keeps each file's source and licence beside it. It is not a sound library, a model or an audio editor, and it cannot hear.
 
-Version 0.1.28. It is a Claude Code plugin on GitHub, with no package on any registry.
+Version 0.1.28. It is an agent plugin on GitHub, with no package on any registry.
 
 ## Read this first
 
