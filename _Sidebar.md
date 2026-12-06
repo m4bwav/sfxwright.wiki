@@ -1,7 +1,17 @@
 **Start**
 
 - [Home](Home)
+
+**Setup**
+
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Install ffmpeg](Install-Ffmpeg)
+- [Install ComfyUI](Install-ComfyUI)
+- [Troubleshooting](Troubleshooting)
+
+**More**
+
 - [FAQ](FAQ)
 - [Works with](Works-With)
 

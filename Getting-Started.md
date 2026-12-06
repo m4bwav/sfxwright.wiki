@@ -1,3 +1,12 @@
+New to this? Do these in order, skipping any you already have. `python sfx.py doctor` shows what is found at any point.
+
+1. Python 3.9 or later. Skip if `python --version` prints 3.9 or later; otherwise see [Install Python](Install-Python).
+2. Optional: ffmpeg, for formats other than WAV and a few edits ([Install ffmpeg](Install-Ffmpeg)).
+3. Optional: ComfyUI with an audio model, for `gen` ([Install ComfyUI](Install-ComfyUI)).
+4. The plugin, as in [Install](#install) below.
+
+Stuck? See [Troubleshooting](Troubleshooting).
+
 ## Install
 
 In Claude Code (these two lines are from the README and were not run for this wiki):
@@ -18,10 +27,10 @@ cd sfxwright/skills/sfxwright/scripts
 
 | Part | Needs | Without it |
 |---|---|---|
-| `sfx.py` | Python 3.9 or later, nothing else | |
+| `sfx.py` | [Python 3.9 or later](Install-Python), nothing else | |
 | `synth`, `check`, `set`, `timing`, `vary`, `sequence`, `loop`, `pitch` and other edits of WAV files | nothing more | |
-| `edit --op stretch`, `edit --op convolve`, OGG output | ffmpeg | error, exit 1 |
-| `gen` | a reachable ComfyUI with an audio model | error, exit 1; `--workflow-out` still writes the workflow |
+| `edit --op stretch`, `edit --op convolve`, OGG output | [ffmpeg](Install-Ffmpeg) | error, exit 1 |
+| `gen` | a reachable [ComfyUI](Install-ComfyUI) with an audio model | error, exit 1; `--workflow-out` still writes the workflow |
 | A musicwright install | optional | `loop` and `check --loop` use the script's own seam score |
 
 CI runs the tests on Ubuntu, macOS and Windows, on Python 3.9 and 3.14 (Ubuntu on 3.14 only). The transcripts here ran on Windows with Python 3.14 only.
