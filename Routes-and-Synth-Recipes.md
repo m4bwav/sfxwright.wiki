@@ -37,6 +37,8 @@ The `gen` path has not been run against a server for this wiki. Installing a nod
 | `cricket` | `seconds` 4, `carrier` 4500, `pulses` 7, `period` 0.7, `pulse_rate` 58 (0.1.12) |
 | `pluck` | `hz` 220, `t60` 0.8 (Karplus-Strong; 0.1.26) |
 | `ir` | `seconds` 1.2, `decay` 2.2, `bright` 9000, `dark` 600 (a reverb impulse for `edit --op convolve --ir`; 0.1.28) |
+| `shatter` | `material` glass (as `modal`), `size` 1 (0.3-3, bigger is lower and slower), `pieces` 12 (1-60; 1 is one object bouncing), `burst` 1 (0-1, the rupture noise; 0.7.0) |
+| `swing` | `seconds` 0.45, `speed` 30 (m/s at the tip), `thickness` 0.008 (m, sets the whistle pitch), `length` 0.9 (m), `wake` 0.2 (0-1, the rush; 0.7.0) |
 
 ## The same seed gives the same file
 
