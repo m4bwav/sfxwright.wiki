@@ -21,6 +21,8 @@
 - [Sound list format](Sound-List-Format)
 - [Checks and flags](Checks-and-Flags)
 - [Routes and synth recipes](Routes-and-Synth-Recipes)
+- [Synth patches](Synth-Patches)
+- [Sound gallery](Sound-Gallery)
 - [Rights and shipping](Rights-and-Shipping)
 - [Workflows](Workflows)
 - [Errors and edge cases](Errors-and-Edge-Cases)

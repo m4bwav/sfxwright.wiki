@@ -39,6 +39,15 @@ The `gen` path has not been run against a server for this wiki. Installing a nod
 | `ir` | `seconds` 1.2, `decay` 2.2, `bright` 9000, `dark` 600 (a reverb impulse for `edit --op convolve --ir`; 0.1.28) |
 | `shatter` | `material` glass (as `modal`), `size` 1 (0.3-3, bigger is lower and slower), `pieces` 12 (1-60; 1 is one object bouncing), `burst` 1 (0-1, the rupture noise; 0.7.0) |
 | `swing` | `seconds` 0.45, `speed` 30 (m/s at the tip), `thickness` 0.008 (m, sets the whistle pitch), `length` 0.9 (m), `wake` 0.2 (0-1, the rush; 0.7.0) |
+| `granular` | `seconds` 4, `grain_ms` 25 (5-60), `density` 80, `hz` 1800, `spread` 0.6, `q` 4, `colour` white |
+| `sea` | `seconds` 30, `hs` 2 (wave height, m), `tp` 7.3 (peak period, s), `wind` 10 (m/s), `foam` 0.1 (0-1) |
+| `gunshot` | `enclosure` 0.3 (0 open street, 1 small room), `distance` 0 (0-1), `pitch` 1 |
+| `impact` | `size` 1 (0.3-2.5, bigger is deeper), `crack` 0.5 (0-1) |
+| `rolling` | `material` wood (as `modal`), `speed` 0.5 (m/s, 0.05-3), `radius` 2 (cm, 0.3-10), `seconds` 2.5, `bumps` 0.3 (0-1; 0.8.0) |
+| `scrape` | `material` metal (as `modal`), `speed` 0.5 (m/s), `roughness` 0.5, `pressure` 0.5, `seconds` 1.2 (0.8.0) |
+| `squeal` | `kind` hinge (hinge, brake, chalk, glass), `speed` 0.3 (m/s, 0.02-1), `pressure` 0.5 (0-1), `seconds` 1.2 (0.10.0) |
+
+Hear most of them in the [Sound gallery](Sound-Gallery). For layered sounds written as JSON, see [Synth patches](Synth-Patches).
 
 ## The same seed gives the same file
 
