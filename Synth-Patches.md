@@ -1,5 +1,3 @@
-# Synth patches
-
 A patch is a JSON file in the `sfxwright-patch` format, version 1. `sfx.py patch` renders it to a WAV with the standard library only. The schema is [sfxwright-patch.schema.json](https://github.com/m4bwav/sfxwright/blob/main/skills/sfxwright/schema/sfxwright-patch.schema.json); the full reference is [patch.md](https://github.com/m4bwav/sfxwright/blob/main/skills/sfxwright/references/patch.md). New in 0.11.0.
 
 ## Commands
