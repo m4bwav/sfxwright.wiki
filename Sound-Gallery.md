@@ -1,6 +1,6 @@
 # Sound gallery
 
-Every sound here comes from sfxwright with no model and no download. Each video is the sound over its waveform; press play with audio on. Run the command beside a sound to get the same file.
+Every sound here comes from sfxwright with no model and no download. Each video is the sound over its waveform with a playhead: the played part lights up as it sounds. Press play with audio on. Make your own with `--mp4 out.mp4` on `synth` or `patch render`. Run the command beside a sound to get the same file.
 
 ## Synth recipes
 
@@ -8,43 +8,51 @@ From `sfx.py synth`. See [Routes and synth recipes](Routes-and-Synth-Recipes) fo
 
 **Explosion**: `sfx.py synth explosion --seed 7`
 
-https://github.com/user-attachments/assets/9ecb75c1-f352-4a9d-9ca8-bded81207c9e
+https://github.com/user-attachments/assets/c5d0c6c7-6293-4de7-a2ff-83f8455d3812
 
 **Fire**: `sfx.py synth fire --seed 7 --seconds 6`
 
-https://github.com/user-attachments/assets/d89a4ef6-7261-49fe-b058-dccefbd0f320
+https://github.com/user-attachments/assets/f83e07af-9d5a-4c93-809b-97314496481e
 
 **Sea** with 2 m waves and a 12 m/s wind: `sfx.py synth sea --seed 7 --seconds 8 --hs 2 --wind 12`
 
-https://github.com/user-attachments/assets/1cdb04cc-8629-49a1-9cb4-1fab7fa85b9e
+https://github.com/user-attachments/assets/08ccbcfe-de57-48da-83bc-adb5e93cb83d
 
 **Retro blip**: `sfx.py synth retro --seed 7`
 
-https://github.com/user-attachments/assets/c51cd269-a096-4267-ac35-2d3d9ed02bc8
+https://github.com/user-attachments/assets/87a28f60-033c-4ba1-98f6-8d06378aada1
 
 **Breaking glass**: `sfx.py synth shatter --seed 7`
 
-https://github.com/user-attachments/assets/6815a08c-d43f-4d00-b6c2-4913c407ccb9
+https://github.com/user-attachments/assets/65306c6a-3572-4486-bdf4-d43444cc3af7
 
 **Sword swing**: `sfx.py synth swing --seed 7 --param thickness=0.006`
 
-https://github.com/user-attachments/assets/263b5810-6a0b-4f37-b746-a3a611a958fa
+https://github.com/user-attachments/assets/f9f7af6c-fbcd-42bb-a2a5-59e3e9703a2c
 
 **Gunshot**: `sfx.py synth gunshot --seed 7`
 
-https://github.com/user-attachments/assets/b6a1cc0e-7d05-43ba-a439-fe3154254f1d
+https://github.com/user-attachments/assets/6e238df3-c304-4e1c-b8a7-bbe6bc9adc39
 
 **Ball rolling on wood**: `sfx.py synth rolling --seed 7`
 
-https://github.com/user-attachments/assets/030052c8-66bc-400a-be45-a73921cdfd87
+https://github.com/user-attachments/assets/2dcf403c-fbc9-4d62-927e-555dccf3e930
 
 **Metal scrape**: `sfx.py synth scrape --seed 7`
 
-https://github.com/user-attachments/assets/d1235263-76d6-4123-afad-49ddd027069d
+https://github.com/user-attachments/assets/bca65013-afaf-42c3-a59c-44999c0ef69d
 
-**Door hinge squeal**: `sfx.py synth squeal --seed 7`
+**Retro menu select**: `sfx.py synth retro --seed 7 --param kind=select`
 
-https://github.com/user-attachments/assets/81472499-ed99-4e0c-90aa-c880fea502c2
+https://github.com/user-attachments/assets/a0c8ff1a-d59c-4ae7-a3cb-b831413a6a49
+
+**Retro hurt**: `sfx.py synth retro --seed 7 --param kind=hurt`
+
+https://github.com/user-attachments/assets/4af7b63a-ffaa-4ff4-8b30-9a872010638c
+
+**Retro teleport**: `sfx.py synth retro --seed 7 --param kind=teleport`
+
+https://github.com/user-attachments/assets/b9e4bdb7-ee3e-4634-81ba-4928dd0d9c14
 
 ## Patches
 
@@ -52,22 +60,22 @@ From the starter patches in `skills/sfxwright/patches`, rendered with `sfx.py pa
 
 **UI click**: `sfx.py patch render patches/ui_click.json --seed 7`
 
-https://github.com/user-attachments/assets/763b11a3-d9c6-4902-974d-4f4e9e2f04ff
+https://github.com/user-attachments/assets/b087435d-0f6c-4f76-a3dc-3da09339a358
 
 **UI hover**: `sfx.py patch render patches/ui_hover.json --seed 7`
 
-https://github.com/user-attachments/assets/b78a8c58-ac50-4e28-b447-6c07499e064e
+https://github.com/user-attachments/assets/ec27bee3-4b61-4310-afce-32294b90c591
 
 **UI confirm**: `sfx.py patch render patches/ui_confirm.json --seed 7`
 
-https://github.com/user-attachments/assets/af4dee1e-84a9-41c4-aa13-985c74df3b40
+https://github.com/user-attachments/assets/180f02ca-bd57-4ec0-8642-4d8b4f69c114
 
 **Coin**: `sfx.py patch render patches/coin.json --seed 7`
 
-https://github.com/user-attachments/assets/d3b0e072-f45e-4b07-91d1-777e21374dbf
+https://github.com/user-attachments/assets/1b636ad0-65ce-44e1-a7ef-00f64b58c696
 
 **Whoosh**: `sfx.py patch render patches/whoosh.json --seed 7`
 
-https://github.com/user-attachments/assets/9a76da1e-d480-45fc-b09e-bdd7dfcdef6b
+https://github.com/user-attachments/assets/db227371-a83c-4865-bac3-eed38633dd5a
 
 Left out for now: `impact` (check flags NOISE_FLOOR at seed 7) and the `ui_error` patch (check flags CUT_HEAD). A flag means listen, not reject; they come back once someone has listened.

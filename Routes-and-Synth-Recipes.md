@@ -30,7 +30,7 @@ The `gen` path has not been run against a server for this wiki. Installing a nod
 | `explosion` | `seconds` 3.5, `distance` 0 (a number) |
 | `whoosh` | `seconds` 0.8, `lo` 300, `hi` 4200, `q` 1.2, `passby` 0 (0.05-0.5 bends it like a passing source; 0.1.26) |
 | `creak` | `seconds` 1.2, `hz` 420 |
-| `retro` | `kind` coin (coin, laser, jump, hit, explode, powerup, blip) |
+| `retro` | `kind` coin (coin, laser, jump, hit, explode, powerup, blip, select, hurt, teleport) |
 | `bubbles` | `seconds` 3, `size` 0.5, `jitter` 0.4, `rate` 12, `keep` 0.7 (0.1.12) |
 | `rain` | `seconds` 6, `rate` 900, `surface` hard (hard, water, mixed), `bed` 0.15 (0.1.12) |
 | `motor` | `seconds` 2.5, `rpm` 6000, `poles` 4, `spinup` 0.3, `spindown` 0.6, `brush` 0.05 (above 0.08 trips CLICK on purpose; 0.1.12) |

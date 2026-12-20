@@ -1,3 +1,7 @@
+## 0.19.0, 2026-12-19
+
+`synth --mp4` and `patch render --mp4` write an H.264+AAC video of the waveform with a playhead synced to the sound (avclip.py, shared with procwright and musicwright). `synth --rng splitmix` uses the same SplitMix64 generator as procwright, which game code can port; the default `python` RNG keeps every earlier take byte-identical. `synth --twice` checks a take renders identically twice; `synth --range N` reports the spread over seeds 1..N and flags samey recipes. `retro` gains `select`, `hurt` and `teleport`. `sounds.json` stays schema 1.
+
 ## 0.1.9 to 0.1.28, 2026-11-07 to 2026-11-18
 
 New commands and options: `synth ir` and `edit --op compress` (0.1.28), `synth pluck` and `whoosh --param passby` (0.1.26), `sequence --walkers` (0.1.25), `check --mono` with MONO_LOSS and STEREO_3D, and the ONSETS_COINCIDE warning from `layer` (0.1.24), `modal` `strike` and `velocity` (0.1.23), and the `bubbles`, `rain`, `motor` and `cricket` recipes (0.1.12). Every new option defaults to the old behaviour. The other releases added reference notes only. `sounds.json` stays schema 1.

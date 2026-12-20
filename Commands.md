@@ -32,7 +32,7 @@ $ echo $?
 
 | Command | Flags |
 |---|---|
-| `synth RECIPE` | `--out` (required: a `.wav` file for one take, or a folder), `--name`, `--takes` (1), `--seed` (1), `--sr` (44100), `--param name=value` (repeat) |
+| `synth RECIPE` | `--out` (required: a `.wav` file for one take, or a folder), `--name`, `--takes` (1), `--seed` (1), `--sr` (44100), `--param name=value` (repeat), `--mp4 FILE` (waveform-playhead video, needs ffmpeg), `--rng python|splitmix` (python), `--twice` (determinism check, writes nothing), `--range N` (expressive range over seeds 1..N with a samey flag, writes nothing) |
 | `synth list` | none; prints every recipe, its parameters and defaults, and the materials as JSON |
 | `gen PROMPT` | `--seconds` (3), `--takes` (4), `--seed` (1), `--out` (takes), `--name` (take), `--model`, `--host`, `--timeout` (900), `--workflow-out` |
 | `library FILES` | `--licence` (required), `--type {library,recording,generated,other}`, `--library`, `--title`, `--author`, `--url`, `--ai {yes,no}` |
