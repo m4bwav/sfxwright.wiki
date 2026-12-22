@@ -33,7 +33,7 @@ $ echo $?
 
 | Command | Flags |
 |---|---|
-| `synth RECIPE` | `--out` (required: a `.wav` file for one take, or a folder), `--name`, `--takes` (1), `--seed` (1), `--sr` (44100), `--param name=value` (repeat), `--mp4 FILE` (waveform-playhead video, needs ffmpeg), `--rng python|splitmix` (python), `--twice` (determinism check, writes nothing), `--range N` (expressive range over seeds 1..N with a samey flag, writes nothing). For `sea` also `--hs`, `--tp`, `--wind`, `--foam`, `--seconds` |
+| `synth RECIPE` | `--out` (required: a `.wav` file for one take, or a folder), `--name`, `--takes` (1), `--seed` (1), `--sr` (44100), `--param name=value` (repeat), `--mp4 FILE` (waveform-playhead video, needs ffmpeg), `--rng python\|splitmix` (python), `--twice` (determinism check, writes nothing), `--range N` (expressive range over seeds 1..N with a samey flag, writes nothing). For `sea` also `--hs`, `--tp`, `--wind`, `--foam`, `--seconds` |
 | `synth --ask WORDS` | finds the recipe and parameters for plain words; exit 2 when none fits |
 | `synth list` | none; prints every recipe, its parameters and defaults, and the materials as JSON |
 | `gen PROMPT` | `--seconds` (3), `--takes` (4), `--seed` (1), `--out` (takes), `--name` (take), `--model`, `--host`, `--timeout` (900), `--workflow-out` |
