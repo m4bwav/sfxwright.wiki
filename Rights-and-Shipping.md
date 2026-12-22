@@ -6,7 +6,7 @@
 
 ```text
 $ python sfx.py library found.wav --licence whatever
-{"ok": false, "error": "licence must be one of: cc-by, cc-by-nc, cc-by-nc-nd, cc-by-nc-sa, cc-by-nd, cc-by-sa, cc-sampling+, cc0, commercial-library, elevenlabs-free, elevenlabs-paid, own, procedural, research-only, sonniss-gdc, stability-community, unknown"}
+{"ok": false, "error": "licence must be one of: apache-2.0, cc-by, cc-by-nc, cc-by-nc-nd, cc-by-nc-sa, cc-by-nd, cc-by-sa, cc-sampling+, cc0, commercial-library, elevenlabs-free, elevenlabs-paid, hunyuan-community, ltx-2-community, mirelo-free, mirelo-paid, mit, own, procedural, research-only, sonniss-gdc, stability-community, unknown"}
 $ echo $?
 1
 ```
@@ -22,11 +22,26 @@ $ python sfx.py library by.wav --licence cc-by --author "A. Person" --title "Doo
 {"ok": true, "files": ["by.wav"], "note": "credit the author"}
 $ echo $?
 0
-$ python sfx.py library sa.wav --licence stability-community --type generated --ai yes --title "Crate take"
+$ python sfx.py library sa.wav --licence stability-community --type generated --model "Stable Audio 3 Medium" --prompt "a wooden crate drops on concrete" --seed 4
 {"ok": true, "files": ["sa.wav"], "note": "register with Stability for business use; ends above USD 1M yearly revenue with affiliates"}
 $ echo $?
 0
 ```
+
+## Sounds made by a model
+
+`gen` writes the record itself. For a file from any other model or service, `--type generated` marks it as AI-made, and `--model` names the maker. Without `--model` you get a warning, and `ship` answers CHECK.
+
+| Licence name | For | `ship` in a commercial project |
+|---|---|---|
+| `apache-2.0`, `mit` | openly licensed models such as MOSS-SoundEffect v2 or TinyAudio | CLEAR |
+| `stability-community` | Stable Audio 3, Stable Audio Open | CHECK: register with Stability; ends above USD 1M revenue |
+| `ltx-2-community` | LTX-2.x with the Foley LoRA | CHECK: a paid licence from USD 10M revenue |
+| `hunyuan-community` | HunyuanVideo-Foley | CHECK: not valid in the EU, the UK or South Korea |
+| `elevenlabs-paid`, `mirelo-paid` | paid plans | CHECK: the terms of the plan |
+| `elevenlabs-free`, `mirelo-free`, `research-only` | free plans, non-commercial weights | BLOCKED |
+
+Before 0.32.0 a generated file counted as AI-made only with `--ai yes`. If you recorded files without it, run `library` on them again and then `register`.
 
 ## No-derivatives sources refuse edits
 
@@ -71,14 +86,14 @@ $ echo $?
 
 ```text
 $ python sfx.py ship mix.json
-{"ok": true, "answer": "BLOCKED", "files": 3, "commercial": true, "blockers": ["nc.wav (n, cc-by-nc): not allowed in a commercial project: no commercial use"], "warnings": ["pack.wav (k, sonniss-gdc): no redistribution as sound effects; no AI training", "sa.wav (s, stability-community): register with Stability for business use; ends above USD 1M yearly revenue with affiliates"], "attribution_owed": ["\"NC\" by C. Person (cc-by-nc)"], "ai_models": [], "disclosure": {"sounds": ["s"], "steam": "Pre-Generated AI disclosure, content survey", "itch": "tag generative AI in the AI Disclosure section; a sound pack sold as a game asset must disclose too"}, "note": "a provenance record, not legal advice; store and licence wording changes, see references/rights.md"}
+{"ok": true, "answer": "BLOCKED", "files": 3, "commercial": true, "blockers": ["nc.wav (n, cc-by-nc): not allowed in a commercial project: no commercial use"], "warnings": ["pack.wav (k, sonniss-gdc): no redistribution as sound effects; no AI training", "sa.wav (s, stability-community): register with Stability for business use; ends above USD 1M yearly revenue with affiliates"], "attribution_owed": ["\"NC\" by C. Person (cc-by-nc)"], "ai_models": ["Stable Audio 3 Medium"], "disclosure": {"sounds": ["s"], "steam": "Pre-Generated AI disclosure, content survey", "itch": "tag generative AI in the AI Disclosure section; a sound pack sold as a game asset must disclose too"}, "note": "a provenance record, not legal advice; store and licence wording changes, see references/rights.md"}
 $ echo $?
 0
 ```
 
 ## Flags
 
-- `--sell-as-pack` adds a blocker for each source not cleared for sale as a sound pack. In the run above it added the Sonniss file, the Stability take and the NC file.
+- `--sell-as-pack` adds a blocker for each source not cleared for sale as a sound pack. In the run above it adds the Sonniss file, the Stability take and the NC file.
 - `--picked-only` looks only at takes marked `picked: true`. A sound with no picked take still counts all its takes, so it changes nothing until picks are recorded.
 
 ## A file with no known licence
@@ -111,7 +126,7 @@ $ echo $?
 $ python sfx.py doc sounds.json --kind credits
 # Sound credits and licences: demo
 
-Generated from the sound list on 2026-11-18.
+Generated from the sound list on 2026-12-22.
 
 ## Attribution owed
 

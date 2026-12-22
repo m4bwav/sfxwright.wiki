@@ -1,4 +1,4 @@
-Exact messages from `sfx.py` 0.1.8. Most are one JSON line with `"ok": false` and exit 1.
+Exact messages from `sfx.py` 0.32.0. Most are one JSON line with `"ok": false` and exit 1.
 
 ## Surprises
 
@@ -54,7 +54,7 @@ Argparse errors go to exit 2 with usage:
 ```text
 $ python sfx.py
 usage: sfx.py [-h] [--version]
-              {doctor,init,add,validate,status,plan,synth,gen,library,register,check,tone,pop,set,timing,degrade,edit,layer,vary,sequence,loop,record-sheet,place,finish,name,sheet,review,doc,ship,budget} ...
+              {doctor,init,add,validate,status,plan,synth,patch,fit,daw,gen,library,register,check,tone,pop,set,timing,find,compare,onsets,mixtest,degrade,edit,layer,vary,sequence,loop,record-sheet,avsync,scene,place,finish,level,name,sheet,review,doc,ship,budget} ...
 sfx.py: error: the following arguments are required: cmd
 $ echo $?
 2
@@ -81,7 +81,7 @@ $ echo $?
 
 ```text
 $ python sfx.py synth nosuch --out x.wav
-{"ok": false, "error": "unknown recipe nosuch; have beep, bubbles, click, creak, cricket, explosion, fire, footstep, ir, modal, motor, pluck, rain, retro, shaker, switch, whoosh, wind"}
+{"ok": false, "error": "unknown recipe nosuch; have beep, bubbles, chop, click, cloth, creak, cricket, downlifter, drum, engine, explosion, fire, footstep, granular, gunshot, impact, ir, jet, modal, motor, pluck, rain, retro, riser, rolling, roomtone, scrape, sea, shaker, shatter, squeal, subdrop, swing, switch, whoosh, wind"}
 $ echo $?
 1
 $ python sfx.py synth modal --param material=cheese --out x.wav
@@ -89,7 +89,7 @@ $ python sfx.py synth modal --param material=cheese --out x.wav
 $ echo $?
 1
 $ python sfx.py synth retro --param kind=zap --out x.wav
-{"ok": false, "error": "retro kind must be coin, laser, jump, hit, explode, powerup or blip"}
+{"ok": false, "error": "retro kind must be coin, laser, jump, hit, explode, powerup, blip, select, hurt or teleport"}
 $ echo $?
 1
 ```

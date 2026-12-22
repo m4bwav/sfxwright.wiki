@@ -10,7 +10,7 @@ python scripts/budget.py
 python scripts/calibrate.py <folder of audio>
 ```
 
-At 0.1.8 the suite ran 38 tests, all passing, and the budget was green.
+At 0.32.0 the suite runs 279 tests in about two minutes, all passing. The budget is yellow: within its limits, with little room left.
 
 CI (`.github/workflows/tests.yml`) runs the tests on Ubuntu, macOS and Windows on Python 3.9 and 3.14, without Ubuntu on 3.9, and fails on a red size budget.
 
@@ -24,7 +24,7 @@ CI (`.github/workflows/tests.yml`) runs the tests on Ubuntu, macOS and Windows o
 
 ## Releasing
 
-A release bumps `.claude-plugin/plugin.json`, `plugin.json`, `VERSION` in `sfx.py`, `metadata.version` in SKILL.md and the changelog together. `tests/test_version.py` is in the suite.
+A release bumps `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `plugin.json`, `VERSION` in `sfx.py`, `metadata.version` in SKILL.md and the changelog together. `tests/test_version.py` is in the suite.
 
 ## How this wiki's output was made
 

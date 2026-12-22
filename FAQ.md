@@ -1,6 +1,6 @@
 ## Do the sounds sound good?
 
-Nobody knows yet. No route or recipe has been judged in a listening test. The tool measures faults; it cannot hear. See [Routes and synth recipes](Routes-and-Synth-Recipes).
+Some do. In one blind test by one person, Stable Audio 3 Medium won ten of twelve sounds and procedural recipes won two, a laser and a campfire. Most recipes have only been measured. The tool finds faults; it cannot hear. Listen in the [Sound gallery](Sound-Gallery), and see [Routes and synth recipes](Routes-and-Synth-Recipes).
 
 ## Is a sound with no flags good?
 
@@ -29,6 +29,14 @@ Only for non-WAV input, `stretch`, `convolve` and OGG or FLAC delivery, per the 
 ## Can I ship this commercially?
 
 `ship` compares your records with its licence table and answers BLOCKED, CHECK or CLEAR. It is a record, not legal advice, and it knows only what was recorded. See [Rights and shipping](Rights-and-Shipping).
+
+## Which model can I use above USD 1M revenue?
+
+Stable Audio's free licence ends there. MOSS-SoundEffect v2 is under Apache-2.0 and has no such limit. It has no ComfyUI node, and nobody has tested it for this project. A hosted service or a Stability licence are the other ways. Procedural sounds and CC0 files stay free. See [the routes](Routes-and-Synth-Recipes#models-outside-comfyui).
+
+## Why does `ship` ask for the model?
+
+Stores such as Steam ask you to describe the AI you used. A file recorded as `generated` without `--model` cannot answer that. Run `library` on it again with `--model`, then `register`. See [Rights and shipping](Rights-and-Shipping#sounds-made-by-a-model).
 
 ## I copied a file and now it has no licence. Why?
 

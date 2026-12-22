@@ -1,4 +1,4 @@
-`sfx.py` has 30 commands. Most print one JSON object. `check`, `status` and `doc` print text unless asked otherwise.
+`sfx.py` has 40 commands. Most print one JSON object. `check`, `status` and `doc` print text unless asked otherwise.
 
 ## Exit codes
 
@@ -16,6 +16,7 @@ All output in the transcripts merges stdout and stderr.
 |---|---|
 | `init LIST` | `--project`, `--use {game,film,video,app,library,other}`, `--commercial {yes,no}` (all required), `--frame-rate`, `--style`, `--force` |
 | `add LIST ID` | `--event`, `--kind {one-shot,loop,ambience,sequence,stinger,ui}`, `--length` (all required), `--variations` (1), `--route` (undecided), `--format` (wav), `--category`, `--brief`, `--layers`, `--loudness`, `--sync-point`, `--at`, `--trigger`, `--priority`, `--max-instances`, `--spatial {2D,3D}`, `--gain` (dB applied by `place`), `--sync-class {tight,loose,bed}`, `--role {hard,background,foley,design,ui}` |
+| the same, for playback | `--pitch-range 0.9-1.1`, `--volume-range-db=-2-0`, `--no-repeat`, `--dist 0-30`, `--max-voices`, `--interval`, `--attack`, `--release`, `--mute-paused`. See [how a sound plays](Sound-List-Format#how-a-sound-plays) |
 | `validate LIST`, `status LIST` | none |
 | `plan` | `--axis name=count` (repeat), `--variations` (3), `--budget` |
 
@@ -32,10 +33,13 @@ $ echo $?
 
 | Command | Flags |
 |---|---|
-| `synth RECIPE` | `--out` (required: a `.wav` file for one take, or a folder), `--name`, `--takes` (1), `--seed` (1), `--sr` (44100), `--param name=value` (repeat), `--mp4 FILE` (waveform-playhead video, needs ffmpeg), `--rng python|splitmix` (python), `--twice` (determinism check, writes nothing), `--range N` (expressive range over seeds 1..N with a samey flag, writes nothing) |
+| `synth RECIPE` | `--out` (required: a `.wav` file for one take, or a folder), `--name`, `--takes` (1), `--seed` (1), `--sr` (44100), `--param name=value` (repeat), `--mp4 FILE` (waveform-playhead video, needs ffmpeg), `--rng python|splitmix` (python), `--twice` (determinism check, writes nothing), `--range N` (expressive range over seeds 1..N with a samey flag, writes nothing). For `sea` also `--hs`, `--tp`, `--wind`, `--foam`, `--seconds` |
+| `synth --ask WORDS` | finds the recipe and parameters for plain words; exit 2 when none fits |
 | `synth list` | none; prints every recipe, its parameters and defaults, and the materials as JSON |
 | `gen PROMPT` | `--seconds` (3), `--takes` (4), `--seed` (1), `--out` (takes), `--name` (take), `--model`, `--host`, `--timeout` (900), `--workflow-out` |
-| `library FILES` | `--licence` (required), `--type {library,recording,generated,other}`, `--library`, `--title`, `--author`, `--url`, `--ai {yes,no}` |
+| `patch ACTION [PATCH]` | `ACTION` is render, validate, check, randomize or starters; `--out`, `--seed`, `--amount` (0.3), `--sr`, `--mp4`. See [Synth patches](Synth-Patches) |
+| `fit FILE` | writes a patch that imitates a recorded one-shot: `--out`, `--name`, `--render WAV`, `--quick`, `--floor` |
+| `library FILES` | `--licence` (required), `--type {library,recording,generated,other}` (library), `--library`, `--title`, `--author`, `--url`, `--model`, `--prompt`, `--seed`, `--ai {yes,no}` (yes for `generated`, no for the rest) |
 | `register LIST ID FILES` | none |
 
 `gen` with no server fails with exit 1 and, given `--workflow-out`, writes the workflow. A run against a real server is not shown here: these transcripts point `SFX_COMFY_URLS` at a dead port.
@@ -49,16 +53,45 @@ $ echo $?
 
 The workflow asks for `stable_audio_3_small_sfx.safetensors` and adds the prompt wrapper `TrackType: SFX, ... Length: 2 seconds`.
 
+`--timeout` counts from the moment the render starts, not from the moment it joins the queue (since 0.31.1).
+
+`synth --ask` turns words into a recipe, and `fit` turns a recording into a patch you can vary:
+
+```text
+$ python sfx.py synth --ask "rain on a tin roof"
+{"ok": true, "recipe": "rain", "params": {"surface": "hard"}, "matched": ["rain", "tin"]}
+$ python sfx.py synth --ask "a dragon sneezing"
+{"ok": false, "error": "no recipe fits these words; use gen or a library", "nearest": null, "exit": 2}
+$ echo $?
+2
+$ python sfx.py fit hit.wav --quick --out hit.patch.json
+{"ok": true, "patch": "hit.patch.json", "layers": ["noise"], "fit": {"band_db": 8.41, "env_r": 0.967, "score": 8.74}, "note": "a sketch, not a copy: listen beside the sample"}
+```
+
 ## Check
 
 | Command | Flags |
 |---|---|
-| `check [FILES]` | `--list`, `--id`, `--seconds`, `--loop`, `--waive FLAGS`, `--mono` (on by itself for `spatial: 3D` list sounds), `--tone-match`, `--json` |
-| `set FILES` | none; at least two files |
+| `check [FILES]` | `--list`, `--id`, `--seconds`, `--loop`, `--waive FLAGS`, `--mono` (on by itself for `spatial: 3D` list sounds), `--noise` (look for a repeating noise buffer), `--key KEY` (look for a steady pitch off the music's key), `--tone-match`, `--json` |
+| `set FILES` | `--force` (the set runs from soft to hard); at least two files |
 | `timing FILE` | none |
+| `find QUERY LIBRARY...` | ranks a library by how close each file sounds to `QUERY`: `--top` (10), `--segments` (also inside long recordings), `--segment-over` (2 s), `--segment-max` (4 s), `--env-weight` (1), `--flat`, `--max-files` (5000) |
+| `compare REF TEST` | how far a copy is from its reference, blind to phase: `--floor` (50), `--seconds` (30), `--model-floor FILE` |
+| `mixtest` | `--hits`, `--bed`, `--out` (all required), `--snr` (-9,-3,3,9), `--count` (40), `--gap` (0.6), `--seed`: a mix whose hit times are known |
+| `onsets FILE` | `--truth` (the file `mixtest` wrote), `--tol-ms` (30), `--merge-ms` (100), `--rise-db` (10) |
+| `avsync` | `--video` (required), `--audio`, `--fps` (25), `--tol` (1 frame), `--max-lag` (0.5 s). Needs ffmpeg |
 | `degrade IN OUT` | `--fault {click,dc,clip,cut-head,cut-tail,seam,noise,pad}` (required), `--amount`, `--at`, `--seed` |
 
 Readings are explained on [Checks and flags](Checks-and-Flags).
+
+`find` and `compare` read the sound itself, not the file name. `find` ignores level: the copy that is 12 dB quieter is as near as the original. `compare` does not: it reads the same copy as FAR, because every band is lower.
+
+```text
+$ python sfx.py find hit.wav s quiet.wav --top 2
+{"ok": true, "query": "hit.wav", "query_print": {"seconds": 0.393, "centroid_hz": 236.9, "flatness": 0.0006}, "searched_files": 6, "searched_items": 6, "hits": [{"file": "s\\hit_01.wav", "start_s": 0.0, "end_s": 0.4, "distance": 0.0, "spectrum_db": 0.0, "envelope_db": 0.0, "seconds": 0.393, "centroid_hz": 236.9, "flatness": 0.0006}, {"file": "quiet.wav", "start_s": 0.0, "end_s": 0.4, "distance": 0.0, "spectrum_db": 0.0, "envelope_db": 0.0, "seconds": 0.393, "centroid_hz": 240.6, "flatness": 0.0018}], "skipped": [], "note": "ranked by measured likeness of spectrum and envelope, not by name or tags; listen before using, and each file's own licence still decides"}
+$ python sfx.py compare s/hit_01.wav quiet.wav
+{"ok": true, "ref": "s/hit_01.wav", "test": "quiet.wav", "flags": ["FAR"], "sr": 44100, "seconds": 0.4, "band_db": 10.0, "env_r": 0.989, "lts_db": 10.6, "level_db": -12.0}
+```
 
 ## Edit
 
@@ -66,11 +99,15 @@ Every edit writes a new file and a new sidecar, and takes `--override-licence`.
 
 | Command | Flags |
 |---|---|
-| `edit IN OUT` | `--op {tidy,trim,fade,gain,peak,pitch,stretch,reverse,convolve,dc,compress}` (required), `--value`, `--ratio` (compress, 6), `--start`, `--end`, `--fade-in` (2 ms), `--fade-out` (20 ms), `--ir` |
+| `edit IN OUT` | `--op {tidy,trim,fade,gain,peak,pitch,stretch,reverse,convolve,dc,compress,softclip,highpass,lowpass,bell}` (required), `--value`, `--start`, `--end`, `--fade-in` (2 ms), `--fade-out` (20 ms) |
+| `edit`, for one operation | compress: `--ratio` (6), `--knee`, `--makeup`. convolve: `--ir`, `--wet-db`. highpass, lowpass, bell: `--hz`, `--q`; the first two also `--stages` (1 to 4) |
 | `layer FILES` | `--out` (required), `--gains`, `--offsets`, `--align {peak,start}`, `--recipe {bigger,pitch,offset}` |
 | `vary FILES` | `--out` (required), `--name` (var), `--count` (6), `--pitch` (1), `--gain` (1.5), `--seed` |
-| `sequence FILES` | `--out` (required), `--count` (8), `--gap` (0.55), `--jitter` (0.08), `--limp` (1.03), `--gain` (2), `--breaks`, `--walkers` (1; 3 or more make a group bed), `--seed` |
-| `loop IN OUT` | `--crossfade` (1) |
+| `sequence FILES` | `--out` (required), `--count` (8), `--gap` (0.55), `--jitter` (0.08), `--limp` (1.03: a factor from 0.5 to 2 for every second gap), `--gain` (2), `--breaks`, `--walkers` (1; 3 or more make a group bed), `--seed` |
+| `loop IN OUT` | `--crossfade` (1), `--law {auto,power,gain}` (auto) |
+| `level FILES` | `--out FOLDER` (required), `--target` (-18), `--strength` (0.75), `--ceiling` (-1), `--offset 'PATTERN=dB'`: one loudness for a set of sounds, by gain alone |
+| `scene` | `--plan scene.json`, `--out` (both required), `--report`, `--sr` (48000), `--width` (0.7): moving sources in a room, from a plan |
+| `daw ACTION FILES` | `ACTION` is detect, export, open or bext; `--to {audacity,lmms,ardour,all}` (all), `--out`, `--gap` (0.5), `--description`: hands takes to an open-source editor |
 | `place LIST` | `--out`, `--sr` (48000) |
 | `tone IN` | `--out`, `--seconds`, `--min-seconds`, `--override-licence` |
 | `pop IN` | `--out`, `--fps`, `--level`, `--verify`, `--tolerance` |
@@ -110,7 +147,7 @@ $ echo $?
 0
 ```
 
-Since 0.1.28, `synth ir` makes a reverb impulse for `--op convolve` with no licence question, and `--op compress` is a peak-follower bus compressor (`--value` threshold in dB, default -6; `--ratio`, default 6; no make-up gain). Neither has been judged by ear:
+`synth ir` makes a reverb impulse for `--op convolve` with no licence question. `--op compress` works in dB since 0.30.0: `--value` is the threshold (-6), `--ratio` the amount (6), `--knee` softens the corner and `--makeup` adds gain afterwards. Neither has been judged by ear:
 
 ```text
 $ python sfx.py synth ir --out room_ir.wav
@@ -119,6 +156,25 @@ $ python sfx.py edit creak.wav e_room.wav --op convolve --ir room_ir.wav
 {"ok": true, "out": "e_room.wav", "route": "convolve", "flags": []}
 $ python sfx.py edit creak.wav e_comp.wav --op compress --value -12 --ratio 4
 {"ok": true, "out": "e_comp.wav", "route": "compress", "flags": []}
+```
+
+`--limp` is a factor. A value that only makes sense as a percentage is refused:
+
+```text
+$ python sfx.py sequence step.wav --out limp.wav --count 6 --limp 0.1
+{"ok": false, "error": "--limp is a factor from 0.5 to 2: 1.1 makes every second gap 10 percent longer; got 0.1"}
+$ echo $?
+1
+```
+
+`level` brings a folder of one-shots to one loudness, and `scene` moves sources through a room:
+
+```text
+$ python sfx.py level hit.wav quiet.wav --out levelled
+{"ok": true, "out": "levelled", "target_db": -18.0, "strength": 0.75, "files": [{"file": "hit.wav", "win_db": -17.32, "offset_db": 0.0, "gain_db": -0.51, "win_after_db": -17.83, "peak_after_db": -3.61, "limited_by": "target"}, {"file": "quiet.wav", "win_db": -29.32, "offset_db": 0.0, "gain_db": 8.49, "win_after_db": -20.83, "peak_after_db": -6.61, "limited_by": "target"}], "spread_before": {"range_db": 12.0, "p10_p90_db": 12.0}, "spread_after": {"range_db": 3.0, "p10_p90_db": 3.0}, "note": "loudness is the loudest 50 ms window RMS; strength below 1 keeps some designed softness. Listen to the set after."}
+$ echo '{"duration": 3, "room": "moderate", "sources": [{"file": "creak.wav", "keys": [[0, -60, 0, 4], [3, 60, 0, 4]]}]}' > scene.json
+$ python sfx.py scene --plan scene.json --out scene.wav
+{"ok": true, "out": "scene.wav", "sr": 48000, "seconds": 3.5, "room": "moderate", "rt60_s": 0.5, "trim_db": 0.0, "mix": [{"t": 0.0, "lr_db": -1.98, "level_db": -31.74}, {"t": 0.5, "lr_db": -1.35, "level_db": -26.08}, {"t": 1.0, "lr_db": -0.44, "level_db": -24.27}, {"t": 1.5, "lr_db": 1.1, "level_db": -67.99}, {"t": 2.0, "lr_db": 0.39, "level_db": -127.73}, {"t": 2.5, "lr_db": 0.41, "level_db": -187.95}], "sources": [{"file": "creak.wav", "blocks": [{"t": 0.0, "lr_db": -13.66, "level_db": -38.44}, {"t": 0.5, "lr_db": -6.76, "level_db": -32.38}, {"t": 1.0, "lr_db": -3.87, "level_db": -32.63}, {"t": 1.5, "lr_db": null, "level_db": -240.0}, {"t": 2.0, "lr_db": null, "level_db": -240.0}, {"t": 2.5, "lr_db": null, "level_db": -240.0}]}], "events": [], "note": "lr_db above 0 is left; stereo cannot place front against back (az 0 and 180 both read centre). RT60 bands from arXiv:2610.34415"}
 ```
 
 Since 0.1.25, `sequence --walkers 4` overlays four walkers, each with its own phase and pace, as one group footstep bed. Since 0.1.24, `check --mono` flags MONO_LOSS when summing the channels loses more than 3 dB:
@@ -139,6 +195,7 @@ group.wav  4.311s sound 3.632s peak -1.0 rms -19.1 attack 285ms tail 1.37s floor
 | `name` | `--check NAMES`, `--style {ucs,short}`, `--fx`, `--catid`, `--creator`, `--source`, `--user`, `--index` |
 | `sheet FILES` | `--out` (required), `--width` (900): a waveform PNG |
 | `review FILES` | `--out` (required), `--gap` (0.6), `--match`: one clip to listen to, with times |
+| `review --blind` | `--pairs REAL,MADE ...`, `--out FOLDER`, `--seed`, `--no-match`: a blind A/B kit. `--score FOLDER --answers ABBA` counts the hits and gives the chance of guessing them |
 | `doc LIST` | `--kind {cue,impl,credits}` (required), `--format {md,csv}`, `--out` |
 | `ship LIST` | `--picked-only`, `--sell-as-pack` |
 | `budget LIST` | none |

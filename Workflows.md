@@ -17,7 +17,7 @@ Then listen to them level-matched with `review --match`.
 
 ```text
 $ python sfx.py loop bed.wav bed_loop.wav --crossfade 1.5
-{"ok": true, "out": "bed_loop.wav", "seconds": 6.5, "seam": 0.16, "seam_via": "mw.py", "seam_spectral": 0.93, "flags": [], "note": "use WAV or OGG: MP3 padding breaks loops"}
+{"ok": true, "out": "bed_loop.wav", "seconds": 6.5, "law": "auto", "correlation": -0.017, "law_mix": 0.0, "seam": 0.16, "seam_via": "mw.py", "seam_spectral": 0.93, "flags": [], "note": "use WAV or OGG: MP3 padding breaks loops"}
 $ echo $?
 0
 $ python sfx.py check bed_loop.wav --loop

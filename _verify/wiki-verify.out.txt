@@ -1,46 +1,46 @@
-### Getting-Started:34 $ python sfx.py --version
-0.1.28
-
-### Getting-Started:36 $ python sfx.py doctor
-{"ok": true, "version": "0.1.28", "python": "3.14.6", "ffmpeg": true, "musicwright_mw": true, "comfyui": [], "routes": ["synth (procedural, always)", "gen --workflow-out (hand over a workflow; no reachable audio model)"], "elevenlabs_key": false, "note": "paid APIs and installs need the user's yes"}
-
-### Getting-Started:38 $ echo $?
-0
+### Getting-Started:43 $ python sfx.py --version
+0.32.0
 
 ### Getting-Started:45 $ python sfx.py doctor
-{"ok": true, "version": "0.1.28", "python": "3.14.6", "ffmpeg": false, "musicwright_mw": true, "comfyui": [], "routes": ["synth (procedural, always)", "gen --workflow-out (hand over a workflow; no reachable audio model)"], "elevenlabs_key": false, "note": "paid APIs and installs need the user's yes"}
+{"ok": true, "version": "0.32.0", "python": "3.14.6", "ffmpeg": true, "musicwright_mw": true, "comfyui": [], "routes": ["synth (procedural, always)", "gen --workflow-out (hand over a workflow; no reachable audio model)"], "elevenlabs_key": false, "note": "paid APIs and installs need the user's yes"}
 
 ### Getting-Started:47 $ echo $?
 0
 
-### Getting-Started:49 $ python sfx.py edit m.wav st.wav --op stretch --value 1.5
+### Getting-Started:54 $ python sfx.py doctor
+{"ok": true, "version": "0.32.0", "python": "3.14.6", "ffmpeg": false, "musicwright_mw": true, "comfyui": [], "routes": ["synth (procedural, always)", "gen --workflow-out (hand over a workflow; no reachable audio model)"], "elevenlabs_key": false, "note": "paid APIs and installs need the user's yes"}
+
+### Getting-Started:56 $ echo $?
+0
+
+### Getting-Started:58 $ python sfx.py edit m.wav st.wav --op stretch --value 1.5
 {"ok": false, "error": "ffmpeg not found; this step needs it (use WAV input, or install ffmpeg)"}
 
-### Getting-Started:51 $ echo $?
+### Getting-Started:60 $ echo $?
 1
 
-### Getting-Started:53 $ python sfx.py edit m.wav p.wav --op pitch --value -5
+### Getting-Started:62 $ python sfx.py edit m.wav p.wav --op pitch --value -5
 {"ok": true, "out": "p.wav", "route": "varispeed", "flags": ["NOISE_FLOOR"]}
 
-### Getting-Started:55 $ echo $?
+### Getting-Started:64 $ echo $?
 0
 
-### Getting-Started:70 $ python sfx.py init sounds.json --project demo --use game --commercial yes
+### Getting-Started:79 $ python sfx.py init sounds.json --project demo --use game --commercial yes
 {"ok": true, "list": "sounds.json"}
 
-### Getting-Started:72 $ echo $?
+### Getting-Started:81 $ echo $?
 0
 
-### Getting-Started:74 $ python sfx.py add sounds.json step --event "player walks" --kind one-shot --length 0.4 --variations 6 --route synth:footstep --category foley/steps
+### Getting-Started:83 $ python sfx.py add sounds.json step --event "player walks" --kind one-shot --length 0.4 --variations 6 --route synth:footstep --category foley/steps
 {"ok": true, "id": "step", "count": 1}
 
-### Getting-Started:76 $ echo $?
+### Getting-Started:85 $ echo $?
 0
 
-### Getting-Started:78 $ python sfx.py status sounds.json
+### Getting-Started:87 $ python sfx.py status sounds.json
 step                   one-shot  planned    0/6  synth:footstep
 
-### Getting-Started:80 $ echo $?
+### Getting-Started:89 $ echo $?
 0
 
 ### Sound-List-Format:6 $ python sfx.py add sounds.json wind --event "cave bed" --kind loop --length 6 --route gen:sa3-medium
@@ -54,7 +54,7 @@ step                   one-shot  planned    0/6  synth:footstep
  "commercial": true,
  "frame_rate": null,
  "style": "",
- "created": "2026-11-18",
+ "created": "2026-12-22",
  "sounds": [
   {
    "id": "step",
@@ -89,25 +89,64 @@ step                   one-shot  planned    0/6  synth:footstep
  ]
 }
 
-### Sound-List-Format:67 $ cat e_pitch.wav.sfx.json
-cat: e_pitch.wav.sfx.json: No such file or directory
+### Sound-List-Format:65 $ python sfx.py init play.json --project demo --use game --commercial yes
+{"ok": true, "list": "play.json"}
 
-### Home:18 $ python sfx.py synth footstep --param surface=gravel --takes 6 --out takes --name step
+### Sound-List-Format:67 $ python sfx.py add play.json step --event "player walks" --kind one-shot --length 0.4 --variations 6 --spatial 3D --pitch-range 0.9-1.1 --volume-range-db=-2-0 --no-repeat --dist 0-30 --max-voices 2
+{"ok": true, "id": "step", "count": 1}
+
+### Sound-List-Format:69 $ python sfx.py add play.json hum --event "machine runs" --kind loop --length 6 --spatial 3D
+{"ok": true, "id": "hum", "count": 2}
+
+### Sound-List-Format:71 $ python sfx.py validate play.json
+{"ok": true, "errors": [], "warnings": ["NO_DISTANCE: hum is 3D with no --dist min-max", "NO_VOICE_CAP: hum is a loop with no --max-voices"], "sounds": 2}
+
+### Sound-List-Format:84 $ python sfx.py edit creak.wav e_pitch.wav --op pitch --value -5
+{"ok": true, "out": "e_pitch.wav", "route": "varispeed", "flags": []}
+
+### Sound-List-Format:86 $ cat e_pitch.wav.sfx.json
+{
+ "file": "e_pitch.wav",
+ "sha256": "02e2fc1e938015929c4a5a525f3a336c75825a6f1500d348323fb43912af6dfa",
+ "source": {
+  "type": "procedural",
+  "recipe": "creak",
+  "params": {},
+  "seed": 1,
+  "licence": "procedural",
+  "tool": "sfxwright 0.32.0",
+  "date": "2026-12-22",
+  "ai_generated": false
+ },
+ "processing": [
+  {
+   "op": "pitch",
+   "value": -5.0,
+   "date": "2026-12-22",
+   "route": "varispeed"
+  }
+ ],
+ "parents": [
+  "creak.wav"
+ ]
+}
+
+### Home:48 $ python sfx.py synth footstep --param surface=gravel --takes 6 --out takes --name step
 {"ok": true, "files": ["takes\\step_01.wav", "takes\\step_02.wav", "takes\\step_03.wav", "takes\\step_04.wav", "takes\\step_05.wav", "takes\\step_06.wav"]}
 
-### Home:20 $ python sfx.py set takes/step_*.wav
+### Home:50 $ python sfx.py set takes/step_*.wav
 {"ok": true, "files": 6, "flags": [], "near_duplicates": [], "outliers": [], "peak_spread_db": 0.0, "rms_spread_db": 1.78, "corr_max": 0.316, "corr_median": 0.163, "attack_dist_median": 0.26, "note": "heuristic; a blind listen decides whether a set machine-guns"}
 
-### Home:22 $ echo $?
+### Home:52 $ echo $?
 0
 
-### Home:24 $ python sfx.py sequence takes/step_*.wav --out walk.wav --count 12
+### Home:54 $ python sfx.py sequence takes/step_*.wav --out walk.wav --count 12
 {"ok": true, "out": "walk.wav", "events": [0.0, 0.577, 1.143, 1.682, 2.206, 2.779, 3.324, 3.839, 4.363, 4.946, 5.533, 6.078], "seconds": 7.05}
 
-### Home:26 $ python sfx.py timing walk.wav
+### Home:56 $ python sfx.py timing walk.wav
 {"ok": true, "onsets": 11, "mean_gap_s": 0.55, "gap_cv": 0.045, "neighbour_corr_median": 0.162, "flags": []}
 
-### Home:28 $ echo $?
+### Home:58 $ echo $?
 0
 
 ### Workflows:8 $ python sfx.py synth footstep --param surface=gravel --takes 6 --out takes --name step
@@ -117,7 +156,7 @@ cat: e_pitch.wav.sfx.json: No such file or directory
 {"ok": true, "files": 6, "flags": [], "near_duplicates": [], "outliers": [], "peak_spread_db": 0.0, "rms_spread_db": 1.78, "corr_max": 0.316, "corr_median": 0.163, "attack_dist_median": 0.26, "note": "heuristic; a blind listen decides whether a set machine-guns"}
 
 ### Workflows:19 $ python sfx.py loop bed.wav bed_loop.wav --crossfade 1.5
-{"ok": true, "out": "bed_loop.wav", "seconds": 6.5, "seam": 0.16, "seam_via": "mw.py", "seam_spectral": 0.93, "flags": [], "note": "use WAV or OGG: MP3 padding breaks loops"}
+{"ok": true, "out": "bed_loop.wav", "seconds": 6.5, "law": "auto", "correlation": -0.017, "law_mix": 0.0, "seam": 0.16, "seam_via": "mw.py", "seam_spectral": 0.93, "flags": [], "note": "use WAV or OGG: MP3 padding breaks loops"}
 
 ### Workflows:21 $ echo $?
 0
@@ -177,91 +216,124 @@ door,2.500,60,slam,,,one-shot,0.1,hit.wav,rendered
 ### Workflows:80 $ echo $?
 0
 
-### Commands:25 $ python sfx.py plan --axis surface=6 --axis force=3 --variations 4 --budget 100
+### Commands:26 $ python sfx.py plan --axis surface=6 --axis force=3 --variations 4 --budget 100
 {"ok": true, "axes": {"surface": 6, "force": 3}, "variations_each": 4, "full_product_files": 72, "shared_layers_files": 36, "shared_layers_means": "one layer set per axis value, combined at play time", "parameter_files": 24, "parameter_means": "record only surface; drive the other axes with pitch, filter or volume", "ask": ["Would a player notice if this axis were removed?", "Is it heard often enough to pay for itself?", "Can a parameter do it instead of a file?"]}
 
-### Commands:27 $ echo $?
+### Commands:28 $ echo $?
 0
 
-### Commands:44 $ python sfx.py gen "heavy wooden crate dropped on concrete, dead room" --seconds 2 --takes 2 --out takes --name crate --workflow-out crate_workflow.json
+### Commands:48 $ python sfx.py gen "heavy wooden crate dropped on concrete, dead room" --seconds 2 --takes 2 --out takes --name crate --workflow-out crate_workflow.json
 {"ok": false, "error": "no reachable ComfyUI with an audio model", "fallback": "use `sfx.py synth` or a CC0 library, or run the workflow on any ComfyUI", "workflow": "crate_workflow.json"}
 
-### Commands:46 $ echo $?
+### Commands:50 $ echo $?
 1
 
-### Commands:82 $ python sfx.py tone bed.wav --out fill.wav --seconds 10
+### Commands:61 $ python sfx.py synth --ask "rain on a tin roof"
+{"ok": true, "recipe": "rain", "params": {"surface": "hard"}, "matched": ["rain", "tin"]}
+
+### Commands:63 $ python sfx.py synth --ask "a dragon sneezing"
+{"ok": false, "error": "no recipe fits these words; use gen or a library", "nearest": null, "exit": 2}
+
+### Commands:65 $ echo $?
+2
+
+### Commands:67 $ python sfx.py fit hit.wav --quick --out hit.patch.json
+{"ok": true, "patch": "hit.patch.json", "layers": ["noise"], "fit": {"band_db": 8.41, "env_r": 0.967, "score": 8.74}, "note": "a sketch, not a copy: listen beside the sample"}
+
+### Commands:90 $ python sfx.py find hit.wav s quiet.wav --top 2
+{"ok": true, "query": "hit.wav", "query_print": {"seconds": 0.393, "centroid_hz": 236.9, "flatness": 0.0006}, "searched_files": 6, "searched_items": 6, "hits": [{"file": "s\\hit_01.wav", "start_s": 0.0, "end_s": 0.4, "distance": 0.0, "spectrum_db": 0.0, "envelope_db": 0.0, "seconds": 0.393, "centroid_hz": 236.9, "flatness": 0.0006}, {"file": "quiet.wav", "start_s": 0.0, "end_s": 0.4, "distance": 0.0, "spectrum_db": 0.0, "envelope_db": 0.0, "seconds": 0.393, "centroid_hz": 240.6, "flatness": 0.0018}], "skipped": [], "note": "ranked by measured likeness of spectrum and envelope, not by name or tags; listen before using, and each file's own licence still decides"}
+
+### Commands:92 $ python sfx.py compare s/hit_01.wav quiet.wav
+{"ok": true, "ref": "s/hit_01.wav", "test": "quiet.wav", "flags": ["FAR"], "sr": 44100, "seconds": 0.4, "band_db": 10.0, "env_r": 0.989, "lts_db": 10.6, "level_db": -12.0}
+
+### Commands:119 $ python sfx.py tone bed.wav --out fill.wav --seconds 10
 {"ok": true, "start_s": 4.9, "seconds": 3.1, "rms_db": -19.1, "flags": ["TONE_SHORT"], "bands_low_mid_high_db": [-43.9, -27.5, -33.4], "out": "fill.wav", "fill_seconds": 10.0}
 
-### Commands:84 $ python sfx.py layer hit.wav --out bigger.wav --recipe bigger --gains 0,-3,-6
+### Commands:121 $ python sfx.py layer hit.wav --out bigger.wav --recipe bigger --gains 0,-3,-6
 {"ok": true, "out": "bigger.wav", "layer_peaks_db": {"hit.wav #0": -3.1, "hit.wav #1": -3.1, "hit.wav #2": -3.1}, "flags": ["END_SILENCE"], "warnings": ["ONSETS_COINCIDE: hit.wav #0 and hit.wav #1 start within 3 ms; stage them a few ms apart with --offsets", "ONSETS_COINCIDE: hit.wav #0 and hit.wav #2 start within 3 ms; stage them a few ms apart with --offsets", "ONSETS_COINCIDE: hit.wav #1 and hit.wav #2 start within 3 ms; stage them a few ms apart with --offsets"]}
 
-### Commands:86 $ python sfx.py record-sheet film.json --all
+### Commands:123 $ python sfx.py record-sheet film.json --all
 {"ok": true, "sounds": 1, "sheet": "# Recording sheet: p\n\nBefore the first take: stop the fridge, heating and fans, with your keys in the fridge so you restart it. Stand where the sound will be and listen. Clap, record and play back. Wear quiet clothes.\n\n48 kHz 24-bit; 96 kHz if it will be pitched far down. Watch peaks and leave at least 6 dB. Do not cut rumble now. Say the slate before each take. Vary each take: soft, hard, short, long. Record 30 s of the room with nobody moving.\n\n| Slate | Event | Layers | Length | Takes | Surface, material, distance | Done |\n|---|---|---|---|---|---|---|\n| door | slam | whole | 0.1 s | 3 |  |  |\n"}
 
-### Commands:95 $ python sfx.py edit creak.wav e_tidy.wav --op tidy
+### Commands:132 $ python sfx.py edit creak.wav e_tidy.wav --op tidy
 {"ok": true, "out": "e_tidy.wav", "route": "tidy", "flags": []}
 
-### Commands:97 $ echo $?
+### Commands:134 $ echo $?
 0
 
-### Commands:99 $ python sfx.py edit creak.wav e_trim.wav --op trim --start 0.1 --end 0.5
+### Commands:136 $ python sfx.py edit creak.wav e_trim.wav --op trim --start 0.1 --end 0.5
 {"ok": true, "out": "e_trim.wav", "route": "trim", "flags": ["CUT_HEAD", "CUT_TAIL"]}
 
-### Commands:101 $ echo $?
+### Commands:138 $ echo $?
 0
 
-### Commands:103 $ python sfx.py edit creak.wav e_pitch.wav --op pitch --value -5
+### Commands:140 $ python sfx.py edit creak.wav e_pitch.wav --op pitch --value -5
 {"ok": true, "out": "e_pitch.wav", "route": "varispeed", "flags": []}
 
-### Commands:105 $ echo $?
+### Commands:142 $ echo $?
 0
 
-### Commands:107 $ python sfx.py edit creak.wav e_stretch.wav --op stretch --value 1.5
+### Commands:144 $ python sfx.py edit creak.wav e_stretch.wav --op stretch --value 1.5
 {"ok": true, "out": "e_stretch.wav", "route": "stretch", "warning": "stretch on an impact smears the attack; prefer pitch (varispeed)", "flags": ["CUT_TAIL"]}
 
-### Commands:109 $ echo $?
+### Commands:146 $ echo $?
 0
 
-### Commands:116 $ python sfx.py synth ir --out room_ir.wav
+### Commands:153 $ python sfx.py synth ir --out room_ir.wav
 {"ok": true, "files": ["room_ir.wav"]}
 
-### Commands:118 $ python sfx.py edit creak.wav e_room.wav --op convolve --ir room_ir.wav
+### Commands:155 $ python sfx.py edit creak.wav e_room.wav --op convolve --ir room_ir.wav
 {"ok": true, "out": "e_room.wav", "route": "convolve", "flags": []}
 
-### Commands:120 $ python sfx.py edit creak.wav e_comp.wav --op compress --value -12 --ratio 4
+### Commands:157 $ python sfx.py edit creak.wav e_comp.wav --op compress --value -12 --ratio 4
 {"ok": true, "out": "e_comp.wav", "route": "compress", "flags": []}
 
-### Commands:127 $ python sfx.py sequence step.wav --out group.wav --walkers 4 --count 6
+### Commands:164 $ python sfx.py sequence step.wav --out limp.wav --count 6 --limp 0.1
+{"ok": false, "error": "--limp is a factor from 0.5 to 2: 1.1 makes every second gap 10 percent longer; got 0.1"}
+
+### Commands:166 $ echo $?
+1
+
+### Commands:173 $ python sfx.py level hit.wav quiet.wav --out levelled
+{"ok": true, "out": "levelled", "target_db": -18.0, "strength": 0.75, "files": [{"file": "hit.wav", "win_db": -17.32, "offset_db": 0.0, "gain_db": -0.51, "win_after_db": -17.83, "peak_after_db": -3.61, "limited_by": "target"}, {"file": "quiet.wav", "win_db": -29.32, "offset_db": 0.0, "gain_db": 8.49, "win_after_db": -20.83, "peak_after_db": -6.61, "limited_by": "target"}], "spread_before": {"range_db": 12.0, "p10_p90_db": 12.0}, "spread_after": {"range_db": 3.0, "p10_p90_db": 3.0}, "note": "loudness is the loudest 50 ms window RMS; strength below 1 keeps some designed softness. Listen to the set after."}
+
+### Commands:175 $ echo '{"duration": 3, "room": "moderate", "sources": [{"file": "creak.wav", "keys": [[0, -60, 0, 4], [3, 60, 0, 4]]}]}' > scene.json
+
+
+### Commands:176 $ python sfx.py scene --plan scene.json --out scene.wav
+{"ok": true, "out": "scene.wav", "sr": 48000, "seconds": 3.5, "room": "moderate", "rt60_s": 0.5, "trim_db": 0.0, "mix": [{"t": 0.0, "lr_db": -1.98, "level_db": -31.74}, {"t": 0.5, "lr_db": -1.35, "level_db": -26.08}, {"t": 1.0, "lr_db": -0.44, "level_db": -24.27}, {"t": 1.5, "lr_db": 1.1, "level_db": -67.99}, {"t": 2.0, "lr_db": 0.39, "level_db": -127.73}, {"t": 2.5, "lr_db": 0.41, "level_db": -187.95}], "sources": [{"file": "creak.wav", "blocks": [{"t": 0.0, "lr_db": -13.66, "level_db": -38.44}, {"t": 0.5, "lr_db": -6.76, "level_db": -32.38}, {"t": 1.0, "lr_db": -3.87, "level_db": -32.63}, {"t": 1.5, "lr_db": null, "level_db": -240.0}, {"t": 2.0, "lr_db": null, "level_db": -240.0}, {"t": 2.5, "lr_db": null, "level_db": -240.0}]}], "events": [], "note": "lr_db above 0 is left; stereo cannot place front against back (az 0 and 180 both read centre). RT60 bands from arXiv:2610.34415"}
+
+### Commands:183 $ python sfx.py sequence step.wav --out group.wav --walkers 4 --count 6
 {"ok": true, "out": "group.wav", "events": [0.0, 0.222, 0.441, 0.51, 0.577, 0.809, 0.959, 1.093, 1.143, 1.409, 1.491, 1.635, 1.682, 1.979, 2.093, 2.206, 2.211, 2.586, 2.694, 2.776, 2.779, 3.173, 3.24, 3.317], "seconds": 4.31}
 
-### Commands:129 $ python sfx.py check group.wav --mono
+### Commands:185 $ python sfx.py check group.wav --mono
 group.wav  4.311s sound 3.632s peak -1.0 rms -19.1 attack 285ms tail 1.37s floor -240 click 5.5  END_SILENCE
 1 of 1 flagged; a flag means listen, not reject
 
-### Commands:148 $ python sfx.py name --fx "Crate Drop Heavy" --catid WOODImpt --creator ME --source GAME
+### Commands:205 $ python sfx.py name --fx "Crate Drop Heavy" --catid WOODImpt --creator ME --source GAME
 {"ok": true, "name": "WOODImpt_Crate Drop Heavy_ME_GAME", "warning": null}
 
-### Commands:150 $ echo $?
+### Commands:207 $ echo $?
 0
 
-### Commands:152 $ python sfx.py name --fx "Crate Drop Heavy" --style short
+### Commands:209 $ python sfx.py name --fx "Crate Drop Heavy" --style short
 {"ok": true, "name": "crate_drop_heavy", "warning": null}
 
-### Commands:154 $ echo $?
+### Commands:211 $ echo $?
 0
 
-### Commands:156 $ python sfx.py review s/hit_0[1-3].wav --out review.wav --match
+### Commands:213 $ python sfx.py review s/hit_0[1-3].wav --out review.wav --match
 {"ok": true, "out": "review.wav", "index": [{"at_s": 0.0, "file": "hit_01.wav"}, {"at_s": 1.0, "file": "hit_02.wav"}, {"at_s": 2.0, "file": "hit_03.wav"}]}
 
-### Commands:158 $ echo $?
+### Commands:215 $ echo $?
 0
 
-### Checks-and-Flags:30 $ python sfx.py check r/*.wav
+### Checks-and-Flags:47 $ python sfx.py check r/*.wav
 beep.wav  0.120s sound 0.122s peak -3.1 rms -6.3 attack 6ms tail 0.11s floor -240 click 3.0  ok
 click.wav  0.062s sound 0.056s peak -3.1 rms -18.6 attack 0ms tail 0.06s floor -240 click 0.0  ok
 creak.wav  1.200s sound 1.201s peak -3.1 rms -17.7 attack 331ms tail 0.07s floor -240 click 13.6  ok
 explosion.wav  2.907s sound 2.746s peak -3.1 rms -20.4 attack 2ms tail 2.78s floor -63 click 3.4  CUT_HEAD
-fire.wav  6.000s sound 6.000s peak -3.1 rms -15.3 attack 18ms tail 0.82s floor -20 click 89.6  CLICK
+fire.wav  6.000s sound 6.000s peak -3.1 rms -15.3 attack 30ms tail 5.56s floor -19 click 90.0  CLICK
 footstep.wav  0.415s sound 0.315s peak -3.1 rms -18.7 attack 50ms tail 0.25s floor -62 click 5.5  ok
 modal.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.04s floor -53 click 0.0  NOISE_FLOOR
 retro.wav  0.281s sound 0.277s peak -3.1 rms -9.4 attack 0ms tail 0.19s floor -24 click 0.0  CUT_HEAD
@@ -271,98 +343,98 @@ whoosh.wav  0.795s sound 0.764s peak -3.1 rms -16.2 attack 301ms tail 0.37s floo
 wind.wav  8.000s sound 7.992s peak -3.1 rms -16.6 attack 2083ms tail 5.70s floor -20 click 3.6  ok
 4 of 12 flagged; a flag means listen, not reject
 
-### Checks-and-Flags:44 $ echo $?
+### Checks-and-Flags:61 $ echo $?
 0
 
-### Checks-and-Flags:51 $ python sfx.py check bad_click.wav --waive CLICK
+### Checks-and-Flags:68 $ python sfx.py check bad_click.wav --waive CLICK
 bad_click.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.04s floor -53 click 357.1  NOISE_FLOOR
-1 of 1 flagged; a flag means listen, not reject
-
-### Checks-and-Flags:54 $ echo $?
-0
-
-### Checks-and-Flags:63 $ python sfx.py check wood.wav
-wood.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.04s floor -53 click 0.0  NOISE_FLOOR
-1 of 1 flagged; a flag means listen, not reject
-
-### Checks-and-Flags:66 $ echo $?
-0
-
-### Checks-and-Flags:68 $ python sfx.py check bad_click.wav
-bad_click.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.04s floor -53 click 357.1  CLICK,NOISE_FLOOR
 1 of 1 flagged; a flag means listen, not reject
 
 ### Checks-and-Flags:71 $ echo $?
 0
 
-### Checks-and-Flags:73 $ python sfx.py check bad_dc.wav
+### Checks-and-Flags:80 $ python sfx.py check wood.wav
+wood.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.04s floor -53 click 0.0  NOISE_FLOOR
+1 of 1 flagged; a flag means listen, not reject
+
+### Checks-and-Flags:83 $ echo $?
+0
+
+### Checks-and-Flags:85 $ python sfx.py check bad_click.wav
+bad_click.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.04s floor -53 click 357.1  CLICK,NOISE_FLOOR
+1 of 1 flagged; a flag means listen, not reject
+
+### Checks-and-Flags:88 $ echo $?
+0
+
+### Checks-and-Flags:90 $ python sfx.py check bad_dc.wav
 bad_dc.wav  0.400s sound 0.401s peak -3.0 rms -26.1 attack 0ms tail 0.03s floor -42 click 0.0  DC,CUT_HEAD,CUT_TAIL,NOISE_FLOOR
 1 of 1 flagged; a flag means listen, not reject
 
-### Checks-and-Flags:76 $ echo $?
+### Checks-and-Flags:93 $ echo $?
 0
 
-### Checks-and-Flags:78 $ python sfx.py check bad_clip.wav
+### Checks-and-Flags:95 $ python sfx.py check bad_clip.wav
 bad_clip.wav  0.400s sound 0.399s peak -3.2 rms -19.9 attack 0ms tail 0.04s floor -41 click 0.0  CLIP,DC,NOISE_FLOOR
 1 of 1 flagged; a flag means listen, not reject
 
-### Checks-and-Flags:81 $ echo $?
+### Checks-and-Flags:98 $ echo $?
 0
 
-### Checks-and-Flags:83 $ python sfx.py check bad_pad.wav
+### Checks-and-Flags:100 $ python sfx.py check bad_pad.wav
 bad_pad.wav  2.400s sound 0.395s peak -3.1 rms -34.1 attack 0ms tail 0.40s floor -240 click 0.0  LEAD_SILENCE,END_SILENCE
 1 of 1 flagged; a flag means listen, not reject
 
-### Checks-and-Flags:86 $ echo $?
+### Checks-and-Flags:103 $ echo $?
 0
 
-### Checks-and-Flags:95 $ python sfx.py degrade bed_loop.wav bad_seam.wav --fault seam
+### Checks-and-Flags:112 $ python sfx.py degrade bed_loop.wav bad_seam.wav --fault seam
 {"ok": true, "out": "bad_seam.wav", "fault": "seam"}
 
-### Checks-and-Flags:97 $ echo $?
+### Checks-and-Flags:114 $ echo $?
 0
 
-### Checks-and-Flags:99 $ python sfx.py check bad_seam.wav --loop
+### Checks-and-Flags:116 $ python sfx.py check bad_seam.wav --loop
 bad_seam.wav  6.500s sound 6.501s peak -1.4 rms -12.7 attack 4238ms tail 2.26s floor -12 click 2.8 seam 1.7  DC
 1 of 1 flagged; a flag means listen, not reject
-
-### Checks-and-Flags:102 $ echo $?
-0
-
-### Checks-and-Flags:113 $ python sfx.py vary step.wav --out sv --name v --count 6
-{"ok": true, "files": ["sv\\v_01.wav", "sv\\v_02.wav", "sv\\v_03.wav", "sv\\v_04.wav", "sv\\v_05.wav", "sv\\v_06.wav"], "note": "one source shifted in pitch keeps one attack; add more sources if the set machine-guns by ear"}
-
-### Checks-and-Flags:115 $ echo $?
-0
-
-### Checks-and-Flags:117 $ python sfx.py set sv/v_*.wav
-{"ok": true, "files": 6, "flags": [], "near_duplicates": [], "outliers": [], "peak_spread_db": 2.61, "rms_spread_db": 2.46, "corr_max": 0.61, "corr_median": 0.273, "attack_dist_median": 0.17, "note": "heuristic; a blind listen decides whether a set machine-guns"}
 
 ### Checks-and-Flags:119 $ echo $?
 0
 
-### Checks-and-Flags:128 $ python sfx.py set s/hit_*.wav
+### Checks-and-Flags:130 $ python sfx.py vary step.wav --out sv --name v --count 6
+{"ok": true, "files": ["sv\\v_01.wav", "sv\\v_02.wav", "sv\\v_03.wav", "sv\\v_04.wav", "sv\\v_05.wav", "sv\\v_06.wav"], "note": "one source shifted in pitch keeps one attack; add more sources if the set machine-guns by ear"}
+
+### Checks-and-Flags:132 $ echo $?
+0
+
+### Checks-and-Flags:134 $ python sfx.py set sv/v_*.wav
+{"ok": true, "files": 6, "flags": [], "near_duplicates": [], "outliers": [], "peak_spread_db": 2.61, "rms_spread_db": 2.46, "corr_max": 0.61, "corr_median": 0.273, "attack_dist_median": 0.17, "note": "heuristic; a blind listen decides whether a set machine-guns"}
+
+### Checks-and-Flags:136 $ echo $?
+0
+
+### Checks-and-Flags:145 $ python sfx.py set s/hit_*.wav
 {"ok": true, "files": 5, "flags": ["NEAR_DUPLICATES"], "near_duplicates": [["hit_01.wav", "hit_02.wav"], ["hit_01.wav", "hit_03.wav"], ["hit_01.wav", "hit_04.wav"], ["hit_01.wav", "hit_05.wav"], ["hit_02.wav", "hit_03.wav"], ["hit_02.wav", "hit_04.wav"], ["hit_02.wav", "hit_05.wav"], ["hit_03.wav", "hit_04.wav"], ["hit_03.wav", "hit_05.wav"], ["hit_04.wav", "hit_05.wav"]], "outliers": [], "peak_spread_db": 0.0, "rms_spread_db": 0.49, "corr_max": 0.996, "corr_median": 0.992, "attack_dist_median": 0.53, "note": "heuristic; a blind listen decides whether a set machine-guns"}
 
-### Checks-and-Flags:130 $ echo $?
+### Checks-and-Flags:147 $ echo $?
 0
 
-### Checks-and-Flags:139 $ python sfx.py set s/hit_03.wav s/hit_04.wav quiet.wav
+### Checks-and-Flags:156 $ python sfx.py set s/hit_03.wav s/hit_04.wav quiet.wav
 {"ok": true, "files": 3, "flags": ["NEAR_DUPLICATES", "OUTLIERS", "LEVEL_SPREAD"], "near_duplicates": [["hit_03.wav", "hit_04.wav"], ["hit_03.wav", "quiet.wav"], ["hit_04.wav", "quiet.wav"]], "outliers": [{"file": "quiet.wav", "by": "level"}], "peak_spread_db": 12.0, "rms_spread_db": 12.18, "corr_max": 0.995, "corr_median": 0.992, "attack_dist_median": 1.54, "note": "heuristic; a blind listen decides whether a set machine-guns"}
 
-### Checks-and-Flags:141 $ echo $?
+### Checks-and-Flags:158 $ echo $?
 0
 
-### Checks-and-Flags:150 $ python sfx.py sequence s/hit_01.wav --out even.wav --count 12 --jitter 0 --limp 1
+### Checks-and-Flags:167 $ python sfx.py sequence s/hit_01.wav --out even.wav --count 12 --jitter 0 --limp 1
 {"ok": true, "out": "even.wav", "events": [0.0, 0.55, 1.1, 1.65, 2.2, 2.75, 3.3, 3.85, 4.4, 4.95, 5.5, 6.05], "seconds": 7.0}
 
-### Checks-and-Flags:152 $ echo $?
+### Checks-and-Flags:169 $ echo $?
 0
 
-### Checks-and-Flags:154 $ python sfx.py timing even.wav
+### Checks-and-Flags:171 $ python sfx.py timing even.wav
 {"ok": true, "onsets": 11, "mean_gap_s": 0.55, "gap_cv": 0.003, "neighbour_corr_median": 0.999, "flags": ["TOO_EVEN", "SAME_SAMPLE"]}
 
-### Checks-and-Flags:156 $ echo $?
+### Checks-and-Flags:173 $ echo $?
 0
 
 ### Errors-and-Edge-Cases:10 $ python sfx.py finish bed_loop.wav out2.wav --dest web --keep-ends
@@ -393,7 +465,7 @@ out2.ogg.sfx.json
 
 ### Errors-and-Edge-Cases:55 $ python sfx.py
 usage: sfx.py [-h] [--version]
-              {doctor,init,add,validate,status,plan,synth,gen,library,register,check,tone,pop,set,timing,degrade,edit,layer,vary,sequence,loop,record-sheet,place,finish,name,sheet,review,doc,ship,budget} ...
+              {doctor,init,add,validate,status,plan,synth,patch,fit,daw,gen,library,register,check,tone,pop,set,timing,find,compare,onsets,mixtest,degrade,edit,layer,vary,sequence,loop,record-sheet,avsync,scene,place,finish,level,name,sheet,review,doc,ship,budget} ...
 sfx.py: error: the following arguments are required: cmd
 
 ### Errors-and-Edge-Cases:59 $ echo $?
@@ -418,7 +490,7 @@ sfx.py: error: the following arguments are required: cmd
 1
 
 ### Errors-and-Edge-Cases:83 $ python sfx.py synth nosuch --out x.wav
-{"ok": false, "error": "unknown recipe nosuch; have beep, bubbles, click, creak, cricket, explosion, fire, footstep, ir, modal, motor, pluck, rain, retro, shaker, switch, whoosh, wind"}
+{"ok": false, "error": "unknown recipe nosuch; have beep, bubbles, chop, click, cloth, creak, cricket, downlifter, drum, engine, explosion, fire, footstep, granular, gunshot, impact, ir, jet, modal, motor, pluck, rain, retro, riser, rolling, roomtone, scrape, sea, shaker, shatter, squeal, subdrop, swing, switch, whoosh, wind"}
 
 ### Errors-and-Edge-Cases:85 $ echo $?
 1
@@ -430,7 +502,7 @@ sfx.py: error: the following arguments are required: cmd
 1
 
 ### Errors-and-Edge-Cases:91 $ python sfx.py synth retro --param kind=zap --out x.wav
-{"ok": false, "error": "retro kind must be coin, laser, jump, hit, explode, powerup or blip"}
+{"ok": false, "error": "retro kind must be coin, laser, jump, hit, explode, powerup, blip, select, hurt or teleport"}
 
 ### Errors-and-Edge-Cases:93 $ echo $?
 1
@@ -471,7 +543,7 @@ sfx.py: error: the following arguments are required: cmd
 ### Errors-and-Edge-Cases:134 $ echo $?
 1
 
-### Routes-and-Synth-Recipes:44 $ python sfx.py synth modal --seed 7 --out a.wav; python sfx.py synth modal --seed 7 --out b.wav; python sfx.py synth modal --seed 8 --out c.wav; sha256sum a.wav b.wav c.wav
+### Routes-and-Synth-Recipes:86 $ python sfx.py synth modal --seed 7 --out a.wav; python sfx.py synth modal --seed 7 --out b.wav; python sfx.py synth modal --seed 8 --out c.wav; sha256sum a.wav b.wav c.wav
 {"ok": true, "files": ["a.wav"]}
 {"ok": true, "files": ["b.wav"]}
 {"ok": true, "files": ["c.wav"]}
@@ -480,7 +552,7 @@ f175e917d824b63aff8d49ee767921f9c4fd9ecb2090618d47e8cbb3b386348f *b.wav
 8fda7ad49f6def020c548bd966aa57901216505b29a405b8e666fa740f4ebb62 *c.wav
 
 ### Rights-and-Shipping:8 $ python sfx.py library found.wav --licence whatever
-{"ok": false, "error": "licence must be one of: cc-by, cc-by-nc, cc-by-nc-nd, cc-by-nc-sa, cc-by-nd, cc-by-sa, cc-sampling+, cc0, commercial-library, elevenlabs-free, elevenlabs-paid, own, procedural, research-only, sonniss-gdc, stability-community, unknown"}
+{"ok": false, "error": "licence must be one of: apache-2.0, cc-by, cc-by-nc, cc-by-nc-nd, cc-by-nc-sa, cc-by-nd, cc-by-sa, cc-sampling+, cc0, commercial-library, elevenlabs-free, elevenlabs-paid, hunyuan-community, ltx-2-community, mirelo-free, mirelo-paid, mit, own, procedural, research-only, sonniss-gdc, stability-community, unknown"}
 
 ### Rights-and-Shipping:10 $ echo $?
 1
@@ -497,58 +569,58 @@ f175e917d824b63aff8d49ee767921f9c4fd9ecb2090618d47e8cbb3b386348f *b.wav
 ### Rights-and-Shipping:23 $ echo $?
 0
 
-### Rights-and-Shipping:25 $ python sfx.py library sa.wav --licence stability-community --type generated --ai yes --title "Crate take"
+### Rights-and-Shipping:25 $ python sfx.py library sa.wav --licence stability-community --type generated --model "Stable Audio 3 Medium" --prompt "a wooden crate drops on concrete" --seed 4
 {"ok": true, "files": ["sa.wav"], "note": "register with Stability for business use; ends above USD 1M yearly revenue with affiliates"}
 
 ### Rights-and-Shipping:27 $ echo $?
 0
 
-### Rights-and-Shipping:34 $ python sfx.py library nd.wav --licence cc-by-nd --author "B. Person" --title "No edits"
+### Rights-and-Shipping:49 $ python sfx.py library nd.wav --licence cc-by-nd --author "B. Person" --title "No edits"
 {"ok": true, "files": ["nd.wav"], "note": "no derivatives: use unaltered"}
 
-### Rights-and-Shipping:36 $ echo $?
+### Rights-and-Shipping:51 $ echo $?
 0
 
-### Rights-and-Shipping:38 $ python sfx.py edit nd.wav nd2.wav --op gain --value -3
+### Rights-and-Shipping:53 $ python sfx.py edit nd.wav nd2.wav --op gain --value -3
 {"ok": false, "error": "nd.wav: licence cc-by-nd forbids derivatives; use it unaltered or pass --override-licence with a reason"}
 
-### Rights-and-Shipping:40 $ echo $?
+### Rights-and-Shipping:55 $ echo $?
 1
 
-### Rights-and-Shipping:53 $ python sfx.py ship clear.json
+### Rights-and-Shipping:68 $ python sfx.py ship clear.json
 {"ok": true, "answer": "CLEAR", "files": 1, "commercial": true, "blockers": [], "warnings": [], "attribution_owed": [], "ai_models": [], "note": "a provenance record, not legal advice; store and licence wording changes, see references/rights.md"}
 
-### Rights-and-Shipping:55 $ echo $?
+### Rights-and-Shipping:70 $ echo $?
 0
 
-### Rights-and-Shipping:64 $ python sfx.py ship sounds.json
+### Rights-and-Shipping:79 $ python sfx.py ship sounds.json
 {"ok": true, "answer": "CHECK", "files": 1, "commercial": true, "blockers": [], "warnings": ["b: no file yet", "c: no file yet", "d: no file yet", "e: no file yet"], "attribution_owed": [], "ai_models": [], "note": "a provenance record, not legal advice; store and licence wording changes, see references/rights.md"}
 
-### Rights-and-Shipping:66 $ echo $?
+### Rights-and-Shipping:81 $ echo $?
 0
 
-### Rights-and-Shipping:73 $ python sfx.py ship mix.json
-{"ok": true, "answer": "BLOCKED", "files": 3, "commercial": true, "blockers": ["nc.wav (n, cc-by-nc): not allowed in a commercial project: no commercial use"], "warnings": ["pack.wav (k, sonniss-gdc): no redistribution as sound effects; no AI training", "sa.wav (s, stability-community): register with Stability for business use; ends above USD 1M yearly revenue with affiliates"], "attribution_owed": ["\"NC\" by C. Person (cc-by-nc)"], "ai_models": [], "disclosure": {"sounds": ["s"], "steam": "Pre-Generated AI disclosure, content survey", "itch": "tag generative AI in the AI Disclosure section; a sound pack sold as a game asset must disclose too"}, "note": "a provenance record, not legal advice; store and licence wording changes, see references/rights.md"}
+### Rights-and-Shipping:88 $ python sfx.py ship mix.json
+{"ok": true, "answer": "BLOCKED", "files": 3, "commercial": true, "blockers": ["nc.wav (n, cc-by-nc): not allowed in a commercial project: no commercial use"], "warnings": ["pack.wav (k, sonniss-gdc): no redistribution as sound effects; no AI training", "sa.wav (s, stability-community): register with Stability for business use; ends above USD 1M yearly revenue with affiliates"], "attribution_owed": ["\"NC\" by C. Person (cc-by-nc)"], "ai_models": ["Stable Audio 3 Medium"], "disclosure": {"sounds": ["s"], "steam": "Pre-Generated AI disclosure, content survey", "itch": "tag generative AI in the AI Disclosure section; a sound pack sold as a game asset must disclose too"}, "note": "a provenance record, not legal advice; store and licence wording changes, see references/rights.md"}
 
-### Rights-and-Shipping:75 $ echo $?
+### Rights-and-Shipping:90 $ echo $?
 0
 
-### Rights-and-Shipping:89 $ python sfx.py register sounds.json e mystery.wav
+### Rights-and-Shipping:104 $ python sfx.py register sounds.json e mystery.wav
 {"ok": true, "id": "e", "added": ["mystery.wav"], "warning": "no known licence: mystery.wav"}
 
-### Rights-and-Shipping:91 $ echo $?
+### Rights-and-Shipping:106 $ echo $?
 0
 
-### Rights-and-Shipping:102 $ python sfx.py ship sounds.json
+### Rights-and-Shipping:117 $ python sfx.py ship sounds.json
 {"ok": true, "answer": "BLOCKED", "files": 5, "commercial": true, "blockers": ["a: own.wav changed after it was registered; provenance no longer matches", "mystery.wav (e, unknown): no known licence; find the source or replace the file", "nc.wav (d, cc-by-nc): not allowed in a commercial project: no commercial use"], "warnings": [], "attribution_owed": ["\"Door\" by A. Person (cc-by)", "\"NC\" by C. Person (cc-by-nc)"], "ai_models": [], "note": "a provenance record, not legal advice; store and licence wording changes, see references/rights.md"}
 
-### Rights-and-Shipping:104 $ echo $?
+### Rights-and-Shipping:119 $ echo $?
 0
 
-### Rights-and-Shipping:111 $ python sfx.py doc sounds.json --kind credits
+### Rights-and-Shipping:126 $ python sfx.py doc sounds.json --kind credits
 # Sound credits and licences: demo
 
-Generated from the sound list on 2026-11-18.
+Generated from the sound list on 2026-12-22.
 
 ## Attribution owed
 
@@ -569,5 +641,5 @@ None recorded.
 | d | nc.wav | library | NC | cc-by-nc |
 | e | mystery.wav | unknown | ? | unknown |
 
-### Rights-and-Shipping:134 $ echo $?
+### Rights-and-Shipping:149 $ echo $?
 0

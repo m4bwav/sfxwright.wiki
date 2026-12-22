@@ -1,6 +1,6 @@
 sfxwright is a skill for AI coding agents, plus a standard-library Python script (`sfx.py`), for planning, making, editing, checking and documenting sound effects. It keeps each file's source and licence beside it. It is not a sound library, a model or an audio editor, and it cannot hear.
 
-Version 0.1.28. It is an agent plugin on GitHub, with no package on any registry.
+Version 0.32.0. It is an agent plugin on GitHub, with no package on any registry.
 
 ## Hear it
 
@@ -34,7 +34,7 @@ More, with the patch starters, in the [Sound gallery](Sound-Gallery).
 
 ## Read this first
 
-- **Nobody has heard these routes yet.** No generation route or `synth` recipe has been judged in a listening test. Rankings in the route table are reading and inference.
+- Little of this has been heard. One person compared three routes, blind, on twelve sounds. A few recipes passed or failed a first listen. The rest is checked by numbers only, and the pages say which is which.
 - **A flag means listen.** It is not a verdict, and a clean result does not mean a sound is good.
 - **`set` does not catch pitch-shifted copies.** Six `vary` copies of one footstep pass it clean. See [Checks and flags](Checks-and-Flags#what-set-misses).
 - **Thresholds are being calibrated.** Treat every limit as provisional.
@@ -59,7 +59,7 @@ $ echo $?
 0
 ```
 
-Every transcript in this wiki is real output from `sfx.py` 0.1.28, run on Windows with Python 3.14 and no reachable ComfyUI. Windows prints `\\` in JSON paths; Linux and macOS print `/`. Those two systems run the test suite in CI, but these transcripts were not run on them.
+Every transcript in this wiki is real output from `sfx.py` 0.32.0, run on Windows with Python 3.14 and no reachable ComfyUI. Windows prints `\\` in JSON paths; Linux and macOS print `/`. Those two systems run the test suite in CI, but these transcripts were not run on them.
 
 ## Pages
 

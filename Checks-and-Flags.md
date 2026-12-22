@@ -21,10 +21,27 @@ Numbers catch faults. A person's ear decides. A flag means listen, it is not a v
 | LEVEL_SPREAD | RMS range in a set | above 3 dB |
 | TOO_EVEN | spread of gaps between onsets | below 0.03 |
 | SAME_SAMPLE | neighbouring hits in a sequence are alike | |
+| MONO_LOSS | level lost when both channels are summed, with `--mono` | above 3 dB |
+| HAAS_ECHO | delay between the stereo channels | above 30 ms |
+| NOISE_PERIOD | a noise buffer that repeats, with `--noise` | correlation above 0.3 at 20 ms to 1 s |
+| OFF_KEY | a steady pitch outside the key given with `--key` | more than 35 cents |
+| FORCE_GAIN_ONLY | `set --force`: the louder takes are not brighter | centroid below 1.05 times that of the soft ones |
+
+Other commands have their own:
+
+| Command | Flag | Means |
+|---|---|---|
+| `avsync` | LATE, EARLY | the sound sits more than `--tol` frames after or before the picture |
+| `avsync` | FEW_EVENTS, NO_EVENTS, LOW_MATCH | too few pairs to judge; none; under half of the movements have a sound |
+| `compare` | FAR, ENV_DRIFT | bands differ by more than 4 dB; the envelope follows less closely than 0.95 |
+| `tone`, `check --tone-match` | TONE_SHORT, TONE_MISMATCH | the quiet stretch is short; the fill differs from its neighbour by more than 6 dB in a band |
+| `pop --verify` | POP_OFF | the 2 pop is missing or off by more than the tolerance |
+| `review --blind` | PEAK_GAP | the two peaks still differ by more than 1 dB after matching |
+| `validate` | NO_REPEAT_RULE, NO_VOICE_CAP, NO_DISTANCE, RANGE_ORDER | a gap in [how the sound plays](Sound-List-Format#how-a-sound-plays) |
 
 ## Flags on sound that is fine
 
-Procedural sounds flag too. One take of each of the twelve recipes:
+Procedural sounds flag too. One take each of twelve recipes:
 
 ```text
 $ python sfx.py check r/*.wav
@@ -32,7 +49,7 @@ beep.wav  0.120s sound 0.122s peak -3.1 rms -6.3 attack 6ms tail 0.11s floor -24
 click.wav  0.062s sound 0.056s peak -3.1 rms -18.6 attack 0ms tail 0.06s floor -240 click 0.0  ok
 creak.wav  1.200s sound 1.201s peak -3.1 rms -17.7 attack 331ms tail 0.07s floor -240 click 13.6  ok
 explosion.wav  2.907s sound 2.746s peak -3.1 rms -20.4 attack 2ms tail 2.78s floor -63 click 3.4  CUT_HEAD
-fire.wav  6.000s sound 6.000s peak -3.1 rms -15.3 attack 18ms tail 0.82s floor -20 click 89.6  CLICK
+fire.wav  6.000s sound 6.000s peak -3.1 rms -15.3 attack 30ms tail 5.56s floor -19 click 90.0  CLICK
 footstep.wav  0.415s sound 0.315s peak -3.1 rms -18.7 attack 50ms tail 0.25s floor -62 click 5.5  ok
 modal.wav  0.400s sound 0.395s peak -3.1 rms -26.3 attack 0ms tail 0.04s floor -53 click 0.0  NOISE_FLOOR
 retro.wav  0.281s sound 0.277s peak -3.1 rms -9.4 attack 0ms tail 0.19s floor -24 click 0.0  CUT_HEAD
