@@ -18,6 +18,7 @@
 **Using it**
 
 - [Commands](Commands)
+- [Command list](Command-List)
 - [Sound list format](Sound-List-Format)
 - [Checks and flags](Checks-and-Flags)
 - [Routes and synth recipes](Routes-and-Synth-Recipes)

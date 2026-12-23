@@ -65,6 +65,7 @@ Every transcript in this wiki is real output from `sfx.py` 0.32.0, run on Window
 
 - [Getting started](Getting-Started): install, what needs ffmpeg or ComfyUI, the first run.
 - [Commands](Commands): every command and flag, with exit codes.
+- [Command list](Command-List): every command of `sfx.py` 0.33.0 with its options, from the tool's own help.
 - [Sound list format](Sound-List-Format): `sounds.json` and the sidecars, the contract with other plugins.
 - [Checks and flags](Checks-and-Flags): what each flag reads, and what the checks miss.
 - [Routes and synth recipes](Routes-and-Synth-Recipes): where sounds come from, recipe parameters, how far to trust each.

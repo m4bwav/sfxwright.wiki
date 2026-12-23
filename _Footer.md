@@ -1,1 +1,1 @@
-This wiki describes sfxwright 0.32.0 and was last updated on 2026-12-22. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/sfxwright/issues). No package registry applies: get it from [GitHub](https://github.com/m4bwav/sfxwright).
+This wiki describes sfxwright 0.32.0 and was last updated on 2026-12-22. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/sfxwright/issues). No package registry applies: get it from [GitHub](https://github.com/m4bwav/sfxwright). The [command list](Command-List) is from 0.33.0.
