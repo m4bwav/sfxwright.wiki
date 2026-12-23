@@ -1,31 +1,31 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `sfx.py` 0.33.0, printed from the tool's own help.
+Every command of `sfx.py` 0.33.1, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
 | [`doctor`](#doctor) | what is installed and reachable, and which routes that allows |
-| [`init`](#init) | start a project's sounds.json add add a sound to the list |
-| [`add`](#add) |  |
-| [`validate`](#validate) | check the list against the format status one line per sound |
-| [`status`](#status) |  |
+| [`init`](#init) | start a project's sounds.json |
+| [`add`](#add) | add a sound to the list |
+| [`validate`](#validate) | check the list against the format |
+| [`status`](#status) | one line per sound |
 | [`plan`](#plan) | variation matrix: axes to file counts, with cheaper shapes side by side |
-| [`synth`](#synth) | render a procedural recipe gen render through a reachable ComfyUI |
-| [`patch`](#patch) | render, validate, check or randomize an sfxwright-patch JSON; starters copies examples |
-| [`fit`](#fit) | fit a synth patch to a recorded sample, so it can be varied and regenerated |
+| [`synth`](#synth) | render a procedural recipe |
+| [`patch`](#patch) | render, validate, check or randomize a synth patch (JSON); starters copies examples |
+| [`fit`](#fit) | fit a synth patch to a recorded sound, so it can be varied and rendered again |
 | [`daw`](#daw) | find Audacity, LMMS or Ardour; export takes as their project files; embed bext provenance |
-| [`gen`](#gen) |  |
+| [`gen`](#gen) | render through a reachable ComfyUI |
 | [`library`](#library) | record the source and licence of a found or recorded file |
 | [`register`](#register) | attach files and their provenance to a sound in the list |
-| [`check`](#check) | per-file readings and flags set one variation set: duplicates, outliers, level |
+| [`check`](#check) | per-file readings and flags |
 | [`tone`](#tone) | the steadiest quiet stretch of a recording, and a fill made from it |
 | [`pop`](#pop) | add a 2-pop at head and tail (one frame of 1 kHz, 2 s clear of the programme), or verify one |
-| [`set`](#set) |  |
+| [`set`](#set) | one variation set: duplicates, outliers, level |
 | [`timing`](#timing) | a sequence: are the hits too evenly spaced or too alike |
-| [`find`](#find) | rank a library by how close each sound is to a query sound |
+| [`find`](#find) | search a library by sound: files, or takes inside long files, ranked by likeness to a query |
 | [`compare`](#compare) | a reference against its re-encoded or re-synthesized copy: band error over time, envelope, spectrum |
-| [`onsets`](#onsets) | onset times; with --truth, recall per SNR band, precision and timing error |
-| [`mixtest`](#mixtest) | lay one-shots over a bed at known times and SNR: mix.wav and truth.json |
+| [`onsets`](#onsets) | onset times; --truth scores recall per SNR band |
+| [`mixtest`](#mixtest) | a mix with known placements to try onsets on: mix.wav and truth.json |
 | [`degrade`](#degrade) | plant a known fault, to test the checks |
 | [`edit`](#edit) | trim, fade, gain, pitch, stretch, reverse, convolve, dc, tidy, softclip, highpass, lowpass, bell |
 | [`layer`](#layer) | stack parts with offsets, aligned on their peaks |
@@ -36,15 +36,15 @@ Every command of `sfx.py` 0.33.0, printed from the tool's own help.
 | [`avsync`](#avsync) | sound against picture: audio onsets vs video motion, lag and match rate (needs ffmpeg) |
 | [`scene`](#scene) | move sources through a room by a plan: pan, distance, reverb send (stereo) |
 | [`place`](#place) | lay sounds on a timeline by their sync points and report frame errors |
-| [`finish`](#finish) | level and format per destination name build or test a file name |
+| [`finish`](#finish) | level and format per destination |
 | [`level`](#level) | level a set to one loudness: partial pull to a target, peak-safe, per-file offsets |
-| [`name`](#name) |  |
-| [`sheet`](#sheet) | waveform PNG for looking review one clip to listen to, with times |
-| [`review`](#review) |  |
+| [`name`](#name) | build or test a file name |
+| [`sheet`](#sheet) | waveform PNG for looking |
+| [`review`](#review) | one clip to listen to, with times |
 | [`doc`](#doc) | cue sheet, implementation sheet or credits, from the list |
-| [`ship`](#ship) | can this project ship these sounds? budget disk and memory estimate per category |
-| [`budget`](#budget) |  |
-| [`voices`](#voices) | replay a game's play calls against a voice pool: which sounds it drops, and which pool drops none |
+| [`ship`](#ship) | can this project ship these sounds? |
+| [`budget`](#budget) | disk and memory estimate per category |
+| [`voices`](#voices) | replay a game's log of play calls against a voice pool: which sounds it drops, how many voices are enough |
 
 ## doctor
 
@@ -55,6 +55,8 @@ What is installed and reachable, and which routes that allows
 ```text
 usage: sfx.py doctor [-h] [--host HOST]
 
+what is installed and reachable, and which routes that allows
+
 options:
   -h, --help   show this help message and exit
   --host HOST
@@ -64,7 +66,7 @@ options:
 
 ## init
 
-Start a project's sounds.json add add a sound to the list
+Start a project's sounds.json
 
 <details><summary>Usage and options</summary>
 
@@ -72,6 +74,8 @@ Start a project's sounds.json add add a sound to the list
 usage: sfx.py init [-h] --project PROJECT --use {game,film,video,app,library,other}
                    --commercial {yes,no} [--frame-rate FRAME_RATE] [--style STYLE] [--force]
                    list
+
+start a project's sounds.json
 
 positional arguments:
   list
@@ -90,6 +94,8 @@ options:
 
 ## add
 
+Add a sound to the list
+
 <details><summary>Usage and options</summary>
 
 ```text
@@ -103,6 +109,8 @@ usage: sfx.py add [-h] --event EVENT --kind {one-shot,loop,ambience,sequence,sti
                   [--dist DIST] [--max-voices MAX_VOICES] [--interval INTERVAL] [--attack ATTACK]
                   [--release RELEASE] [--mute-paused]
                   list id
+
+add a sound to the list
 
 positional arguments:
   list
@@ -148,12 +156,14 @@ options:
 
 ## validate
 
-Check the list against the format status one line per sound
+Check the list against the format
 
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py validate [-h] list
+
+check the list against the format
 
 positional arguments:
   list
@@ -166,10 +176,14 @@ options:
 
 ## status
 
+One line per sound
+
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py status [-h] list
+
+one line per sound
 
 positional arguments:
   list
@@ -189,6 +203,8 @@ Variation matrix: axes to file counts, with cheaper shapes side by side
 ```text
 usage: sfx.py plan [-h] [--axis AXIS] [--variations VARIATIONS] [--budget BUDGET]
 
+variation matrix: axes to file counts, with cheaper shapes side by side
+
 options:
   -h, --help            show this help message and exit
   --axis AXIS           name=count, repeat per axis
@@ -200,7 +216,7 @@ options:
 
 ## synth
 
-Render a procedural recipe gen render through a reachable ComfyUI
+Render a procedural recipe
 
 <details><summary>Usage and options</summary>
 
@@ -210,6 +226,8 @@ usage: sfx.py synth [-h] [--ask ASK] [--out OUT] [--name NAME] [--takes TAKES] [
                     [--range N] [--hs HS] [--tp TP] [--wind WIND] [--foam FOAM]
                     [--seconds SECONDS]
                     [recipe]
+
+render a procedural recipe
 
 positional arguments:
   recipe
@@ -241,13 +259,15 @@ options:
 
 ## patch
 
-Render, validate, check or randomize an sfxwright-patch JSON; starters copies examples
+Render, validate, check or randomize a synth patch (JSON); starters copies examples
 
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py patch [-h] [--out OUT] [--seed SEED] [--amount AMOUNT] [--sr SR] [--mp4 MP4]
                     {render,validate,check,randomize,starters} [patch]
+
+render, validate, check or randomize a synth patch (JSON); starters copies examples
 
 positional arguments:
   {render,validate,check,randomize,starters}
@@ -266,7 +286,7 @@ options:
 
 ## fit
 
-Fit a synth patch to a recorded sample, so it can be varied and regenerated
+Fit a synth patch to a recorded sound, so it can be varied and rendered again
 
 <details><summary>Usage and options</summary>
 
@@ -274,6 +294,8 @@ Fit a synth patch to a recorded sample, so it can be varied and regenerated
 usage: sfx.py fit [-h] [--out OUT] [--name NAME] [--render RENDER] [--quick] [--floor]
                   [--override-licence]
                   file
+
+fit a synth patch to a recorded sound, so it can be varied and rendered again
 
 positional arguments:
   file
@@ -302,6 +324,8 @@ usage: sfx.py daw [-h] [--to {audacity,lmms,ardour,all}] [--out OUT] [--gap GAP]
                   [--description DESCRIPTION]
                   {detect,export,open,bext} [files ...]
 
+find Audacity, LMMS or Ardour; export takes as their project files; embed bext provenance
+
 positional arguments:
   {detect,export,open,bext}
   files
@@ -318,12 +342,16 @@ options:
 
 ## gen
 
+Render through a reachable ComfyUI
+
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py gen [-h] [--seconds SECONDS] [--takes TAKES] [--seed SEED] [--out OUT] [--name NAME]
                   [--model MODEL] [--host HOST] [--timeout TIMEOUT] [--workflow-out WORKFLOW_OUT]
                   prompt
+
+render through a reachable ComfyUI
 
 positional arguments:
   prompt
@@ -356,6 +384,8 @@ usage: sfx.py library [-h] --licence LICENCE [--type {library,recording,generate
                       [--ai {yes,no}] [--model MODEL] [--prompt PROMPT] [--seed SEED]
                       files [files ...]
 
+record the source and licence of a found or recorded file
+
 positional arguments:
   files
 
@@ -384,6 +414,8 @@ Attach files and their provenance to a sound in the list
 ```text
 usage: sfx.py register [-h] list id files [files ...]
 
+attach files and their provenance to a sound in the list
+
 positional arguments:
   list
   id
@@ -397,7 +429,7 @@ options:
 
 ## check
 
-Per-file readings and flags set one variation set: duplicates, outliers, level
+Per-file readings and flags
 
 <details><summary>Usage and options</summary>
 
@@ -405,6 +437,8 @@ Per-file readings and flags set one variation set: duplicates, outliers, level
 usage: sfx.py check [-h] [--list LIST] [--id ID] [--seconds SECONDS] [--loop] [--waive WAIVE]
                     [--mono] [--tone-match TONE_MATCH] [--noise] [--key KEY] [--json]
                     [files ...]
+
+per-file readings and flags
 
 positional arguments:
   files
@@ -439,6 +473,8 @@ usage: sfx.py tone [-h] [--out OUT] [--seconds SECONDS] [--min-seconds MIN_SECON
                    [--override-licence]
                    input
 
+the steadiest quiet stretch of a recording, and a fill made from it
+
 positional arguments:
   input
 
@@ -463,6 +499,8 @@ Add a 2-pop at head and tail (one frame of 1 kHz, 2 s clear of the programme), o
 usage: sfx.py pop [-h] [--out OUT] [--fps FPS] [--level LEVEL] [--verify] [--tolerance TOLERANCE]
                   input
 
+add a 2-pop at head and tail (one frame of 1 kHz, 2 s clear of the programme), or verify one
+
 positional arguments:
   input
 
@@ -480,10 +518,14 @@ options:
 
 ## set
 
+One variation set: duplicates, outliers, level
+
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py set [-h] [--force] files [files ...]
+
+one variation set: duplicates, outliers, level
 
 positional arguments:
   files
@@ -505,6 +547,8 @@ A sequence: are the hits too evenly spaced or too alike
 ```text
 usage: sfx.py timing [-h] file
 
+a sequence: are the hits too evenly spaced or too alike
+
 positional arguments:
   file
 
@@ -516,7 +560,7 @@ options:
 
 ## find
 
-Rank a library by how close each sound is to a query sound
+Search a library by sound: files, or takes inside long files, ranked by likeness to a query
 
 <details><summary>Usage and options</summary>
 
@@ -525,6 +569,8 @@ usage: sfx.py find [-h] [--top TOP] [--segments] [--segment-over SEGMENT_OVER]
                    [--segment-max SEGMENT_MAX] [--env-weight ENV_WEIGHT] [--flat]
                    [--max-files MAX_FILES]
                    query library [library ...]
+
+search a library by sound: files, or takes inside long files, ranked by likeness to a query
 
 positional arguments:
   query                 the sound to match: a take, a sketch or a vocal imitation
@@ -555,6 +601,9 @@ A reference against its re-encoded or re-synthesized copy: band error over time,
 ```text
 usage: sfx.py compare [-h] [--floor FLOOR] [--seconds SECONDS] [--model-floor TEST2] ref test
 
+a reference against its re-encoded or re-synthesized copy: band error over time, envelope,
+spectrum
+
 positional arguments:
   ref
   test
@@ -571,7 +620,7 @@ options:
 
 ## onsets
 
-Onset times; with --truth, recall per SNR band, precision and timing error
+Onset times; --truth scores recall per SNR band
 
 <details><summary>Usage and options</summary>
 
@@ -579,6 +628,8 @@ Onset times; with --truth, recall per SNR band, precision and timing error
 usage: sfx.py onsets [-h] [--truth TRUTH] [--tol-ms TOL_MS] [--merge-ms MERGE_MS]
                      [--rise-db RISE_DB]
                      file
+
+onset times; --truth scores recall per SNR band
 
 positional arguments:
   file
@@ -596,13 +647,15 @@ options:
 
 ## mixtest
 
-Lay one-shots over a bed at known times and SNR: mix.wav and truth.json
+A mix with known placements to try onsets on: mix.wav and truth.json
 
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py mixtest [-h] --hits HITS --bed BED [--snr SNR] [--count COUNT] [--gap GAP]
                       [--seed SEED] --out OUT
+
+a mix with known placements to try onsets on: mix.wav and truth.json
 
 options:
   -h, --help     show this help message and exit
@@ -627,6 +680,8 @@ Plant a known fault, to test the checks
 usage: sfx.py degrade [-h] --fault {click,dc,clip,cut-head,cut-tail,seam,noise,pad}
                       [--amount AMOUNT] [--at AT] [--seed SEED]
                       input out
+
+plant a known fault, to test the checks
 
 positional arguments:
   input
@@ -656,6 +711,8 @@ usage: sfx.py edit [-h]
                    [--fade-in FADE_IN] [--fade-out FADE_OUT] [--ir IR] [--wet-db WET_DB]
                    [--override-licence]
                    input out
+
+trim, fade, gain, pitch, stretch, reverse, convolve, dc, tidy, softclip, highpass, lowpass, bell
 
 positional arguments:
   input
@@ -694,6 +751,8 @@ usage: sfx.py layer [-h] --out OUT [--gains GAINS] [--offsets OFFSETS] [--align 
                     [--recipe {bigger,pitch,offset}] [--override-licence]
                     files [files ...]
 
+stack parts with offsets, aligned on their peaks
+
 positional arguments:
   files
 
@@ -720,6 +779,8 @@ A variation set from one or more sources
 usage: sfx.py vary [-h] --out OUT [--name NAME] [--count COUNT] [--pitch PITCH] [--gain GAIN]
                    [--seed SEED] [--override-licence]
                    files [files ...]
+
+a variation set from one or more sources
 
 positional arguments:
   files
@@ -748,6 +809,8 @@ usage: sfx.py sequence [-h] --out OUT [--count COUNT] [--gap GAP] [--jitter JITT
                        [--gain GAIN] [--breaks BREAKS] [--walkers WALKERS] [--seed SEED]
                        [--override-licence]
                        files [files ...]
+
+place single hits into a walk or run with uneven timing
 
 positional arguments:
   files
@@ -779,6 +842,8 @@ Make a seamless loop and score the seam
 usage: sfx.py loop [-h] [--crossfade CROSSFADE] [--law {auto,power,gain}] [--override-licence]
                    input out
 
+make a seamless loop and score the seam
+
 positional arguments:
   input
   out
@@ -803,6 +868,8 @@ A recording plan for the sounds someone will record
 ```text
 usage: sfx.py record-sheet [-h] [--out OUT] [--all] list
 
+a recording plan for the sounds someone will record
+
 positional arguments:
   list
 
@@ -823,6 +890,8 @@ Sound against picture: audio onsets vs video motion, lag and match rate (needs f
 ```text
 usage: sfx.py avsync [-h] --video VIDEO [--audio AUDIO] [--fps FPS] [--tol TOL]
                      [--max-lag MAX_LAG] [--json]
+
+sound against picture: audio onsets vs video motion, lag and match rate (needs ffmpeg)
 
 options:
   -h, --help         show this help message and exit
@@ -846,6 +915,8 @@ Move sources through a room by a plan: pan, distance, reverb send (stereo)
 usage: sfx.py scene [-h] --plan PLAN --out OUT [--report REPORT] [--sr SR] [--width WIDTH]
                     [--override-licence]
 
+move sources through a room by a plan: pan, distance, reverb send (stereo)
+
 options:
   -h, --help          show this help message and exit
   --plan PLAN         scene.json: duration, room, sources with file, keys [t, az, el, dist],
@@ -868,6 +939,8 @@ Lay sounds on a timeline by their sync points and report frame errors
 ```text
 usage: sfx.py place [-h] [--out OUT] [--sr SR] list
 
+lay sounds on a timeline by their sync points and report frame errors
+
 positional arguments:
   list
 
@@ -881,7 +954,7 @@ options:
 
 ## finish
 
-Level and format per destination name build or test a file name
+Level and format per destination
 
 <details><summary>Usage and options</summary>
 
@@ -889,6 +962,8 @@ Level and format per destination name build or test a file name
 usage: sfx.py finish [-h] --dest DEST [--ceiling CEILING] [--format FORMAT] [--sr SR]
                      [--bits {16,24}] [--keep-ends] [--override-licence]
                      input out
+
+level and format per destination
 
 positional arguments:
   input
@@ -918,6 +993,8 @@ usage: sfx.py level [-h] --out OUT [--target TARGET] [--strength STRENGTH] [--ce
                     [--offset OFFSET] [--override-licence]
                     files [files ...]
 
+level a set to one loudness: partial pull to a target, peak-safe, per-file offsets
+
 positional arguments:
   files
 
@@ -935,12 +1012,16 @@ options:
 
 ## name
 
+Build or test a file name
+
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py name [-h] [--check CHECK [CHECK ...]] [--style {ucs,short}] [--fx FX]
                    [--catid CATID] [--creator CREATOR] [--source SOURCE] [--user USER]
                    [--index INDEX]
+
+build or test a file name
 
 options:
   -h, --help            show this help message and exit
@@ -958,12 +1039,14 @@ options:
 
 ## sheet
 
-Waveform PNG for looking review one clip to listen to, with times
+Waveform PNG for looking
 
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py sheet [-h] --out OUT [--width WIDTH] files [files ...]
+
+waveform PNG for looking
 
 positional arguments:
   files
@@ -978,12 +1061,16 @@ options:
 
 ## review
 
+One clip to listen to, with times
+
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py review [-h] [--out OUT] [--blind] [--pairs REAL,MADE [REAL,MADE ...]] [--seed SEED]
                      [--no-match] [--score DIR] [--answers ANSWERS] [--gap GAP] [--match]
                      [files ...]
+
+one clip to listen to, with times
 
 positional arguments:
   files
@@ -1013,6 +1100,8 @@ Cue sheet, implementation sheet or credits, from the list
 ```text
 usage: sfx.py doc [-h] --kind {cue,impl,credits} [--format {md,csv}] [--out OUT] list
 
+cue sheet, implementation sheet or credits, from the list
+
 positional arguments:
   list
 
@@ -1027,12 +1116,14 @@ options:
 
 ## ship
 
-Can this project ship these sounds? budget disk and memory estimate per category
+Can this project ship these sounds?
 
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py ship [-h] [--picked-only] [--sell-as-pack] list
+
+can this project ship these sounds?
 
 positional arguments:
   list
@@ -1047,10 +1138,14 @@ options:
 
 ## budget
 
+Disk and memory estimate per category
+
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py budget [-h] list
+
+disk and memory estimate per category
 
 positional arguments:
   list
@@ -1063,12 +1158,15 @@ options:
 
 ## voices
 
-Replay a game's play calls against a voice pool: which sounds it drops, and which pool drops none
+Replay a game's log of play calls against a voice pool: which sounds it drops, how many voices are enough
 
 <details><summary>Usage and options</summary>
 
 ```text
 usage: sfx.py voices [-h] --log LOG --pool POOL [--steal {oldest,newest}] [--protect PROTECT] list
+
+replay a game's log of play calls against a voice pool: which sounds it drops, how many voices are
+enough
 
 positional arguments:
   list
