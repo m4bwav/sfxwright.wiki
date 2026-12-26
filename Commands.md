@@ -191,6 +191,8 @@ $ python sfx.py scene --plan walk.json --out walk.wav
 {"ok": true, "out": "walk.wav", ..., "blocks": [{"t": 0.0, "lr_db": 1.79, "level_db": -24.93, "az": 0.0, "dist_m": 6.0}, ..., {"t": 2.5, "lr_db": 38.44, "level_db": -24.93, "az": 75.0, "dist_m": 6.0}]}], ..., "listener": {"rows": 73, "fps": 24.0, "seconds": 3.042, "cuts_from": "track", "cuts": [], "top_speed_mps": 0.0}, "warnings": []}
 ```
 
+Since 0.36.0 the track can also be the `camera.json` that [polywright](https://github.com/m4bwav/polywright/wiki) writes for a shot (`pw.py camplan`, `crowd` and `duel`): `"listener": "camera.json"`. Its frame rate and matrices are read as they are, so picture and sound share one camera.
+
 A camera cut is found in the track and listed under `cuts`; the sound changes sides there within 10 ms. List cuts by row with `"cuts": [48, 96]` when one is missed, or give `[]` when there are none. The export for Blender and the names in other engines are in [plan.md](https://github.com/m4bwav/sfxwright/blob/main/skills/sfxwright/references/plan.md).
 
 Since 0.1.25, `sequence --walkers 4` overlays four walkers, each with its own phase and pace, as one group footstep bed. Since 0.1.24, `check --mono` flags MONO_LOSS when summing the channels loses more than 3 dB:

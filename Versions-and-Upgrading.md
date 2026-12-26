@@ -1,3 +1,7 @@
+## 0.36.1, 2026-12-25
+
+The `listener` of `scene` can be the `camera.json` that polywright writes for a shot. See [Commands](Commands#a-scene-heard-from-a-moving-camera). A file with missing frames, or with matrices written column by column, is refused (0.36.0 took both).
+
 ## 0.35.0, 2026-12-25
 
 `scene` can be heard from a moving camera: a `listener` track, with sounds that stay at a `pos` or on a `path` in the world. See [Commands](Commands#a-scene-heard-from-a-moving-camera). `synth footstep` gains `surface=leaves`, and `foot=paw` with `claws`. Nobody has listened to either yet, and the paw has no recording to compare with.
