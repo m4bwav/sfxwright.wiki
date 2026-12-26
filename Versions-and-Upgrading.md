@@ -1,3 +1,17 @@
+## 0.35.0, 2026-12-25
+
+`scene` can be heard from a moving camera: a `listener` track, with sounds that stay at a `pos` or on a `path` in the world. See [Commands](Commands#a-scene-heard-from-a-moving-camera). `synth footstep` gains `surface=leaves`, and `foot=paw` with `claws`. Nobody has listened to either yet, and the paw has no recording to compare with.
+
+Old scene plans sound the same, but some are refused now: `doppler` or `loop` with a word such as `"no"` (it counted as yes), true or false as a number, more than 240 dB of gain, `active` that ends before it starts, and a `send_db` word in a room without reverb. `pos`, `path` and `listener` were ignored before and have a meaning now. `scene --out` stops instead of writing over an input or a file it did not make. `synth footstep` stops at an unknown `state` or a `weight` outside 0 to 2.
+
+## 0.34.0, 2026-12-24
+
+`gen --from FILE` starts Stable Audio 3 from a sound instead of from noise; `--change` 0 to 1 sets how far it moves away. Nobody has listened to it yet.
+
+## 0.33.0 to 0.33.3, 2026-12-22 and 2026-12-23
+
+`synth droid` makes wordless robot babble and computer tones. `voices` replays a game's play calls against a voice pool and lists what each sound loses. ffmpeg no longer reads the caller's input (0.33.2), so a `while read` loop keeps all its file names. `synth --ask` gives a named thing its own sound when a robot's sound word stands before it (0.33.3).
+
 ## 0.32.0, 2026-12-22
 
 `library --type generated` counts as AI-made; it used to need `--ai yes` as well. If you recorded generated files without it, record them again and run `register`. A generated file without `--model` makes `ship` answer CHECK. New licence names for openly licensed models, LTX, HunyuanVideo-Foley and Mirelo. `sequence --limp` accepts 0.5 to 2 only: scripts that passed another value stop with an error. `sounds.json` stays schema 1.

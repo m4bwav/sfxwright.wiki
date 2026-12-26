@@ -1,6 +1,6 @@
 sfxwright is a skill for AI coding agents, plus a standard-library Python script (`sfx.py`), for planning, making, editing, checking and documenting sound effects. It keeps each file's source and licence beside it. It is not a sound library, a model or an audio editor, and it cannot hear.
 
-Version 0.32.0. It is an agent plugin on GitHub, with no package on any registry.
+Version 0.35.0. It is an agent plugin on GitHub, with no package on any registry.
 
 ## Hear it
 
@@ -59,13 +59,13 @@ $ echo $?
 0
 ```
 
-Every transcript in this wiki is real output from `sfx.py` 0.32.0, run on Windows with Python 3.14 and no reachable ComfyUI. Windows prints `\\` in JSON paths; Linux and macOS print `/`. Those two systems run the test suite in CI, but these transcripts were not run on them.
+Every transcript in this wiki is real output from `sfx.py` 0.32.0 (the camera example in Commands: 0.35.0), run on Windows with Python 3.14 and no reachable ComfyUI. Windows prints `\\` in JSON paths; Linux and macOS print `/`. Those two systems run the test suite in CI, but these transcripts were not run on them.
 
 ## Pages
 
 - [Getting started](Getting-Started): install, what needs ffmpeg or ComfyUI, the first run.
 - [Commands](Commands): every command and flag, with exit codes.
-- [Command list](Command-List): every command of `sfx.py` 0.33.2 with its options, from the tool's own help.
+- [Command list](Command-List): every command of `sfx.py` 0.35.0 with its options, from the tool's own help.
 - [Sound list format](Sound-List-Format): `sounds.json` and the sidecars, the contract with other plugins.
 - [Checks and flags](Checks-and-Flags): what each flag reads, and what the checks miss.
 - [Routes and synth recipes](Routes-and-Synth-Recipes): where sounds come from, recipe parameters, how far to trust each.

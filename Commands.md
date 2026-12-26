@@ -36,7 +36,7 @@ $ echo $?
 | `synth RECIPE` | `--out` (required: a `.wav` file for one take, or a folder), `--name`, `--takes` (1), `--seed` (1), `--sr` (44100), `--param name=value` (repeat), `--mp4 FILE` (waveform-playhead video, needs ffmpeg), `--rng python\|splitmix` (python), `--twice` (determinism check, writes nothing), `--range N` (expressive range over seeds 1..N with a samey flag, writes nothing). For `sea` also `--hs`, `--tp`, `--wind`, `--foam`, `--seconds` |
 | `synth --ask WORDS` | finds the recipe and parameters for plain words; exit 2 when none fits |
 | `synth list` | none; prints every recipe, its parameters and defaults, and the materials as JSON |
-| `gen PROMPT` | `--seconds` (3), `--takes` (4), `--seed` (1), `--out` (takes), `--name` (take), `--model`, `--host`, `--timeout` (900), `--workflow-out` |
+| `gen PROMPT` | `--seconds` (3), `--takes` (4), `--seed` (1), `--out` (takes), `--name` (take), `--model`, `--host`, `--timeout` (900), `--workflow-out`, `--from FILE` with `--change` (0 to 1): start from a sound instead of from noise |
 | `patch ACTION [PATCH]` | `ACTION` is render, validate, check, randomize or starters; `--out`, `--seed`, `--amount` (0.3), `--sr`, `--mp4`. See [Synth patches](Synth-Patches) |
 | `fit FILE` | writes a patch that imitates a recorded one-shot: `--out`, `--name`, `--render WAV`, `--quick`, `--floor` |
 | `library FILES` | `--licence` (required), `--type {library,recording,generated,other}` (library), `--library`, `--title`, `--author`, `--url`, `--model`, `--prompt`, `--seed`, `--ai {yes,no}` (yes for `generated`, no for the rest) |
@@ -76,6 +76,7 @@ $ python sfx.py fit hit.wav --quick --out hit.patch.json
 | `set FILES` | `--force` (the set runs from soft to hard); at least two files |
 | `timing FILE` | none |
 | `find QUERY LIBRARY...` | ranks a library by how close each file sounds to `QUERY`: `--top` (10), `--segments` (also inside long recordings), `--segment-over` (2 s), `--segment-max` (4 s), `--env-weight` (1), `--flat`, `--max-files` (5000) |
+| `voices LIST` | `--log calls.csv`, `--pool N` (both required), `--steal {oldest,newest}`, `--protect PRIORITY`: which sounds a full voice pool drops |
 | `compare REF TEST` | how far a copy is from its reference, blind to phase: `--floor` (50), `--seconds` (30), `--model-floor FILE` |
 | `mixtest` | `--hits`, `--bed`, `--out` (all required), `--snr` (-9,-3,3,9), `--count` (40), `--gap` (0.6), `--seed`: a mix whose hit times are known |
 | `onsets FILE` | `--truth` (the file `mixtest` wrote), `--tol-ms` (30), `--merge-ms` (100), `--rise-db` (10) |
@@ -106,7 +107,7 @@ Every edit writes a new file and a new sidecar, and takes `--override-licence`.
 | `sequence FILES` | `--out` (required), `--count` (8), `--gap` (0.55), `--jitter` (0.08), `--limp` (1.03: a factor from 0.5 to 2 for every second gap), `--gain` (2), `--breaks`, `--walkers` (1; 3 or more make a group bed), `--seed` |
 | `loop IN OUT` | `--crossfade` (1), `--law {auto,power,gain}` (auto) |
 | `level FILES` | `--out FOLDER` (required), `--target` (-18), `--strength` (0.75), `--ceiling` (-1), `--offset 'PATTERN=dB'`: one loudness for a set of sounds, by gain alone |
-| `scene` | `--plan scene.json`, `--out` (both required), `--report`, `--sr` (48000), `--width` (0.7): moving sources in a room, from a plan |
+| `scene` | `--plan scene.json`, `--out` (both required), `--report`, `--sr` (48000), `--width` (0.7): moving sources in a room, from a plan, or [heard from a moving camera](#a-scene-heard-from-a-moving-camera) |
 | `daw ACTION FILES` | `ACTION` is detect, export, open or bext; `--to {audacity,lmms,ardour,all}` (all), `--out`, `--gap` (0.5), `--description`: hands takes to an open-source editor |
 | `place LIST` | `--out`, `--sr` (48000) |
 | `tone IN` | `--out`, `--seconds`, `--min-seconds`, `--override-licence` |
@@ -176,6 +177,21 @@ $ echo '{"duration": 3, "room": "moderate", "sources": [{"file": "creak.wav", "k
 $ python sfx.py scene --plan scene.json --out scene.wav
 {"ok": true, "out": "scene.wav", "sr": 48000, "seconds": 3.5, "room": "moderate", "rt60_s": 0.5, "trim_db": 0.0, "mix": [{"t": 0.0, "lr_db": -1.98, "level_db": -31.74}, {"t": 0.5, "lr_db": -1.35, "level_db": -26.08}, {"t": 1.0, "lr_db": -0.44, "level_db": -24.27}, {"t": 1.5, "lr_db": 1.1, "level_db": -67.99}, {"t": 2.0, "lr_db": 0.39, "level_db": -127.73}, {"t": 2.5, "lr_db": 0.41, "level_db": -187.95}], "sources": [{"file": "creak.wav", "blocks": [{"t": 0.0, "lr_db": -13.66, "level_db": -38.44}, {"t": 0.5, "lr_db": -6.76, "level_db": -32.38}, {"t": 1.0, "lr_db": -3.87, "level_db": -32.63}, {"t": 1.5, "lr_db": null, "level_db": -240.0}, {"t": 2.0, "lr_db": null, "level_db": -240.0}, {"t": 2.5, "lr_db": null, "level_db": -240.0}]}], "events": [], "note": "lr_db above 0 is left; stereo cannot place front against back (az 0 and 180 both read centre). RT60 bands from arXiv:2610.34415"}
 ```
+
+### A scene heard from a moving camera
+
+Since 0.35.0 a plan can name the track of a camera or a head, one row per film frame: its place `px py pz`, its right axis `rx ry rz` and its forward axis `fx fy fz`. A sound with a `pos` or a `path` stays in the world. Here the camera turns 90 degrees to the right in three seconds and a sound straight ahead moves to the left (`az` above 0 is left):
+
+```text
+$ head -2 cam.csv
+px,py,pz,rx,ry,rz,fx,fy,fz
+0,0,1.7,1.0000,0.0000,0,-0.0000,1.0000,0
+$ echo '{"duration": 3, "listener": {"file": "cam.csv", "fps": 24}, "sources": [{"file": "chirp_01.wav", "pos": [0, 6, 1.7], "loop": true}]}' > walk.json
+$ python sfx.py scene --plan walk.json --out walk.wav
+{"ok": true, "out": "walk.wav", ..., "blocks": [{"t": 0.0, "lr_db": 1.79, "level_db": -24.93, "az": 0.0, "dist_m": 6.0}, ..., {"t": 2.5, "lr_db": 38.44, "level_db": -24.93, "az": 75.0, "dist_m": 6.0}]}], ..., "listener": {"rows": 73, "fps": 24.0, "seconds": 3.042, "cuts_from": "track", "cuts": [], "top_speed_mps": 0.0}, "warnings": []}
+```
+
+A camera cut is found in the track and listed under `cuts`; the sound changes sides there within 10 ms. List cuts by row with `"cuts": [48, 96]` when one is missed, or give `[]` when there are none. The export for Blender and the names in other engines are in [plan.md](https://github.com/m4bwav/sfxwright/blob/main/skills/sfxwright/references/plan.md).
 
 Since 0.1.25, `sequence --walkers 4` overlays four walkers, each with its own phase and pace, as one group footstep bed. Since 0.1.24, `check --mono` flags MONO_LOSS when summing the channels loses more than 3 dB:
 

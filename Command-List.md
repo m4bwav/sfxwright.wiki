@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `sfx.py` 0.33.2, printed from the tool's own help.
+Every command of `sfx.py` 0.35.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -14,7 +14,7 @@ Every command of `sfx.py` 0.33.2, printed from the tool's own help.
 | [`patch`](#patch) | render, validate, check or randomize a synth patch (JSON); starters copies examples |
 | [`fit`](#fit) | fit a synth patch to a recorded sound, so it can be varied and rendered again |
 | [`daw`](#daw) | find Audacity, LMMS or Ardour; export takes as their project files; embed bext provenance |
-| [`gen`](#gen) | render through a reachable ComfyUI |
+| [`gen`](#gen) | render through a reachable ComfyUI, from words or (--from) from a sound |
 | [`library`](#library) | record the source and licence of a found or recorded file |
 | [`register`](#register) | attach files and their provenance to a sound in the list |
 | [`check`](#check) | per-file readings and flags |
@@ -34,7 +34,7 @@ Every command of `sfx.py` 0.33.2, printed from the tool's own help.
 | [`loop`](#loop) | make a seamless loop and score the seam |
 | [`record-sheet`](#record-sheet) | a recording plan for the sounds someone will record |
 | [`avsync`](#avsync) | sound against picture: audio onsets vs video motion, lag and match rate (needs ffmpeg) |
-| [`scene`](#scene) | move sources through a room by a plan: pan, distance, reverb send (stereo) |
+| [`scene`](#scene) | move sources through a room by a plan, or hear them from a camera track: pan, distance, reverb send (stereo) |
 | [`place`](#place) | lay sounds on a timeline by their sync points and report frame errors |
 | [`finish`](#finish) | level and format per destination |
 | [`level`](#level) | level a set to one loudness: partial pull to a target, peak-safe, per-file offsets |
@@ -342,23 +342,28 @@ options:
 
 ## gen
 
-Render through a reachable ComfyUI
+Render through a reachable ComfyUI, from words or (--from) from a sound
 
 <details><summary>Usage and options</summary>
 
 ```text
-usage: sfx.py gen [-h] [--seconds SECONDS] [--takes TAKES] [--seed SEED] [--out OUT] [--name NAME]
-                  [--model MODEL] [--host HOST] [--timeout TIMEOUT] [--workflow-out WORKFLOW_OUT]
-                  prompt
+usage: sfx.py gen [-h] [--from FILE] [--change CHANGE] [--seconds SECONDS] [--takes TAKES]
+                  [--seed SEED] [--out OUT] [--name NAME] [--model MODEL] [--host HOST]
+                  [--timeout TIMEOUT] [--workflow-out WORKFLOW_OUT] [--override-licence]
+                  [prompt]
 
-render through a reachable ComfyUI
+render through a reachable ComfyUI, from words or (--from) from a sound
 
 positional arguments:
-  prompt
+  prompt                with --from it may be left out: the source's own prompt is used
 
 options:
   -h, --help            show this help message and exit
-  --seconds SECONDS
+  --from FILE           start from this sound: variations of a take, or a drawn or mouthed sketch
+                        that gives timing and pitch curve
+  --change CHANGE       with --from: 0.3 close to the source, 0.5 (default), 0.7 loose; above 0.8
+                        little of it is left
+  --seconds SECONDS     default 3, or the source's length
   --takes TAKES
   --seed SEED
   --out OUT
@@ -368,6 +373,7 @@ options:
   --timeout TIMEOUT
   --workflow-out WORKFLOW_OUT
                         write the workflow here when no host can run it
+  --override-licence    edit despite a no-derivatives licence; say why to the user
 ```
 
 </details>
@@ -907,7 +913,7 @@ options:
 
 ## scene
 
-Move sources through a room by a plan: pan, distance, reverb send (stereo)
+Move sources through a room by a plan, or hear them from a camera track: pan, distance, reverb send (stereo)
 
 <details><summary>Usage and options</summary>
 
@@ -915,12 +921,14 @@ Move sources through a room by a plan: pan, distance, reverb send (stereo)
 usage: sfx.py scene [-h] --plan PLAN --out OUT [--report REPORT] [--sr SR] [--width WIDTH]
                     [--override-licence]
 
-move sources through a room by a plan: pan, distance, reverb send (stereo)
+move sources through a room by a plan, or hear them from a camera track: pan, distance, reverb
+send (stereo)
 
 options:
   -h, --help          show this help message and exit
   --plan PLAN         scene.json: duration, room, sources with file, keys [t, az, el, dist],
-                      gain_db; events with name, files, rate_per_min
+                      gain_db; events with name, files, rate_per_min; listener (a camera track)
+                      with sources at pos [x, y, z]
   --out OUT
   --report REPORT     also write the report JSON here
   --sr SR

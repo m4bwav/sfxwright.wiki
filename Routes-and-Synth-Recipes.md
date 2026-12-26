@@ -41,7 +41,7 @@ Settings and terms are in [routes.md](https://github.com/m4bwav/sfxwright/blob/m
 |---|---|
 | `shaker` | `seconds` 0.6, `beans` 64, `res` 3200, `pole` 0.96, `shakes` 1, `sound_decay` 0.95, `system_decay` 0.999 |
 | `modal` | `material` wood (glass, metal, plastic, stone, wood), `hardness` 0.6, `size` 1, `seconds`, `strike` (0-1, where it is hit; 0.1.23), `velocity` (0-1, harder is brighter; 0.1.23) |
-| `footstep` | `surface` gravel (also wood, stone, metal, grass, snow), `weight` 0.6, `state` walk (also run, sneak) |
+| `footstep` | `surface` gravel (also wood, stone, metal, grass, snow, leaves), `weight` 0.6 (0 to 2), `state` walk (also run, sneak), `foot` (paw, for an animal), `claws` (0 to 1, with a paw) |
 | `click` | `hz` 5000, `q` 12, `decay_ms` 20 |
 | `switch` | `kind` plastic |
 | `beep` | `hz` 800, `seconds` 0.12, `second_hz` |
@@ -56,6 +56,7 @@ Settings and terms are in [routes.md](https://github.com/m4bwav/sfxwright/blob/m
 | `motor` | `seconds` 2.5, `rpm` 6000, `poles` 4, `spinup` 0.3, `spindown` 0.6, `brush` 0.05 (above 0.08 trips CLICK on purpose; 0.1.12) |
 | `engine` | `seconds` 3, `rpm` 900, `rpm_to`, `cylinders` 4, `load` 0.4, `pipe` 1.2 |
 | `jet` | `seconds` 4, `throttle` 0.8, `throttle_to`, `spool` 1.5, `whine` 0.5 |
+| `droid` | `kind` chatter (also readout, a loop), `rate`, `lo`, `hi`, `glide`, `voice`: wordless robot sounds (0.33.0) |
 | `cricket` | `seconds` 4, `carrier` 4500, `pulses` 7, `period` 0.7, `pulse_rate` 58 (0.1.12) |
 | `pluck` | `hz` 220, `t60` 0.8 (Karplus-Strong; 0.1.26) |
 | `ir` | `seconds` 1.2, `decay` 2.2, `bright` 9000, `dark` 600 (a reverb impulse for `edit --op convolve --ir`; 0.1.28) |
